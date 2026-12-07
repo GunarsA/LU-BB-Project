@@ -1,0 +1,10 @@
+operation,actor,count,gasUsed,gasPerItem,notes
+revokeCredential (single),Active University,1,57990,57990,Stores saltedLeafHash => timestamp
+revokeCredentialsBatch (k=1),Active University,1,58665,58665,Amortizes base 21k tx cost across k revocations
+revokeCredentialsBatch (k=10),Active University,10,289638,28963.8,Amortizes base 21k tx cost across k revocations
+revokeCredentialsBatch (k=50),Active University,50,1316190,26323.8,Amortizes base 21k tx cost across k revocations
+registerInstitution,Accreditation Authority (LV),1,171505,171505,Country-scoped onboarding
+rotateInstitutionKey,Accreditation Authority (LV),1,62901,62901,Preserves institutionId & historical batch control
+suspendInstitution,Accreditation Authority (LV),1,39420,39420,Blocks new batches & key revocations; keeps history valid
+authorityRevokeCredential,Accreditation Authority (LV),1,64617,64617,Fallback revocation while issuing university is suspended
+invalidateBatch,Accreditation Authority (LV),1,109671,109671,Retroactively invalidates compromised batch

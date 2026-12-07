@@ -1,0 +1,12 @@
+scenarioId,scenario,anchoredResult,anchoredValid,baselineResult,baselineValid,baselineTsaResult,baselineTsaValid,takeaway
+S01,Valid active credential,Verified,true,Verified,true,Verified,true,All three systems verify genuine credentials cleanly.
+S02,Tampered award field,Tampered,false,InvalidSignature,false,InvalidSignature,false,All three detect any byte alteration immediately on the verifier side.
+S03,Revoked credential,Revoked,false,Revoked,false,Revoked,false,Anchored preserves issuance timestamp on-chain; baseline relies on issuer status list.
+S04,Unknown / unregistered issuer,Reverted(UnauthorizedIssuer),false,UnknownIssuer,false,UnknownIssuer,false,Smart contract blocks unauthorized anchoring at write time; baseline rejects at verify time.
+S05,Issuer impersonation (RTU claims LU),IssuerMismatch,false,IssuerMismatch,false,IssuerMismatch,false,Verifier issuer-ID binding catches impersonation across all three systems.
+S06,Forbidden cross-institution revocation,Reverted(ForbiddenBatchAccess),false,IsolatedByIssuerEndpoint,false,IsolatedByIssuerEndpoint,false,Enforced on-chain via institutionId ownership; in baseline by separate issuer-hosted endpoints.
+S07,Key compromised after issuance (genuine old diploma),Verified(IssuerSuspendedFlag),true,KeyCompromised,false,Verified,true,Plain signatures break on key compromise; both blockchain anchoring and TSA preserve old diplomas.
+S08,Attacker backdates forgery with stolen key,Reverted(InstitutionSuspended),false,KeyCompromised,false,KeyCompromised,false,All three reject backdated forgeries; plain baseline only achieves this by sacrificing S07.
+S09,Suspended key attempts mass revocation griefing,Reverted(InstitutionSuspended),false,DependsOnServerAccessControl,false,DependsOnServerAccessControl,false,Contract blocks suspended keys from revoking; country authority retains fallback revocation.
+S10,University status / revocation server offline,Verified(IssuerSuspendedFlag),true,StatusServerOffline,false,StatusServerOffline,false,Shared ledger decouples revocation checks from the university's own server uptime.
+S11,Blockchain RPC node unavailable,NodeUnavailable,false,Verified,true,Verified,true,Anchored system trades issuer-server dependency for blockchain RPC availability.

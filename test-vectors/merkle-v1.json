@@ -1,0 +1,561 @@
+{
+  "version": 1,
+  "hashAlgorithm": "sha-256",
+  "canonicalization": "RFC8785",
+  "leafDomain": "0x00",
+  "nodeDomain": "0x01",
+  "cases": [
+    {
+      "size": 1,
+      "root": "0xa9d7e7e48020e3afe18355bf5358c1f50a374290005a63b30d5a55b60d00c6c0",
+      "entries": [
+        {
+          "index": 0,
+          "salt": "0x4e61bb6fc9e2c0ff0ef22f5cd5ced1e004827d2f99f10264bddd57114be08239",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #0\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000001000\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0xa9d7e7e48020e3afe18355bf5358c1f50a374290005a63b30d5a55b60d00c6c0",
+          "proof": []
+        }
+      ]
+    },
+    {
+      "size": 2,
+      "root": "0x28c42662ecbd0f2ef7a449e569ad630c5fa3cb6226adec7d7f515d34e2cbdb14",
+      "entries": [
+        {
+          "index": 0,
+          "salt": "0xea3848ce063a983e7583ddf3b812f8c3d8d9b4e7adbdecc891f7a1d2d734f56d",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #0\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000002000\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x8817fd009c6016d84d38ad7dc6024a8c1cb3897662641065a8ad85f4586f5468",
+          "proof": [
+            "0x8caddb2b750c1ad2613648186522b46888c5207f768d1f6e39e03ca13aa98b9a"
+          ]
+        },
+        {
+          "index": 1,
+          "salt": "0x6f3235098a0e44f85950da437fdcd21abd971f651f7cd4d6c7148393df3c46c1",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #1\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000002001\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x8caddb2b750c1ad2613648186522b46888c5207f768d1f6e39e03ca13aa98b9a",
+          "proof": [
+            "0x8817fd009c6016d84d38ad7dc6024a8c1cb3897662641065a8ad85f4586f5468"
+          ]
+        }
+      ]
+    },
+    {
+      "size": 3,
+      "root": "0xd6e3c7f8e82b07031b3295d4b24729e8b383d4febdbb7d28b494bd6b3b9a12e0",
+      "entries": [
+        {
+          "index": 0,
+          "salt": "0x02176cfaf96a51e31e95cb380adde4841f3273ab4b2e20d7055a18a8e39fa9a9",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #0\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000003000\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x09396781266b2887b63aeca998bd34ee486113e78d37a71151adb6d314fdac21",
+          "proof": [
+            "0x9e3a8b300b8321c3d0366df2f33eb9e04209c1cb8cec73df7ea993d177850891",
+            "0xf9eed6e946a753b7240f50c0ffea2cafeb7f6b4f632fd10cf18f37bd54b248d8"
+          ]
+        },
+        {
+          "index": 1,
+          "salt": "0x97c4c1dd06a7edee98fd723d22e87e4f6038167640deb4de98c92a4614c9510c",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #1\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000003001\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x9e3a8b300b8321c3d0366df2f33eb9e04209c1cb8cec73df7ea993d177850891",
+          "proof": [
+            "0x09396781266b2887b63aeca998bd34ee486113e78d37a71151adb6d314fdac21",
+            "0xf9eed6e946a753b7240f50c0ffea2cafeb7f6b4f632fd10cf18f37bd54b248d8"
+          ]
+        },
+        {
+          "index": 2,
+          "salt": "0x465cac307d9d9a1aebbe8af99147fc74f5b0fe85af695b47d0577056ca8cd9e5",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #2\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000003002\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0xf9eed6e946a753b7240f50c0ffea2cafeb7f6b4f632fd10cf18f37bd54b248d8",
+          "proof": [
+            "0xf1b681c24ae36598d8df06d72ffe1491bc74b8d17f60a3c9cdc791c43d7f9d91"
+          ]
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "root": "0xb35bfdab2f465862fa7aabc45d6dcf8614a7be194b506b9685901f3f8a89f9c7",
+      "entries": [
+        {
+          "index": 0,
+          "salt": "0x6a882b93db485e341002ad277908e345e4c8f3f42adcd913acbcf56d24662858",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #0\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000005000\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x4227cba9c74db7801e071e67f3cd629f3525fdc753101b3606db36f04041da1b",
+          "proof": [
+            "0xeff22835fc0182ba3dede30c2f22fbbceefa4289ce96ff80a08e0300e55d2234",
+            "0x87c1a200a2ca3f7206b939a6bbe557d02ea495fda148d2f710739c21b27ebef0",
+            "0x9c82aef41b3d30a7224775cc61f41893d68c5b05f0abde7bde42e1eb80a5e3aa"
+          ]
+        },
+        {
+          "index": 1,
+          "salt": "0x02bea4d3ce17ff48e173950895c1f1764bb28520fd89efa891f66734ba168c0d",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #1\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000005001\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0xeff22835fc0182ba3dede30c2f22fbbceefa4289ce96ff80a08e0300e55d2234",
+          "proof": [
+            "0x4227cba9c74db7801e071e67f3cd629f3525fdc753101b3606db36f04041da1b",
+            "0x87c1a200a2ca3f7206b939a6bbe557d02ea495fda148d2f710739c21b27ebef0",
+            "0x9c82aef41b3d30a7224775cc61f41893d68c5b05f0abde7bde42e1eb80a5e3aa"
+          ]
+        },
+        {
+          "index": 2,
+          "salt": "0x17f78c1508220a4887c308552d88d124e87784d4e939de81a676b62e32a799d4",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #2\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000005002\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x5cf8343e08cdd0e4ea4108f1b05faf36a7407a021bc6566976f1a0aea251ff24",
+          "proof": [
+            "0x2600d9039af9e31885114590c10b72d251cd5c827bf3ed3f34a9a74d50552831",
+            "0xfae14878af8db85d16186d348419878d7f7a30b63c1ac835bb61bfbd1285b00f",
+            "0x9c82aef41b3d30a7224775cc61f41893d68c5b05f0abde7bde42e1eb80a5e3aa"
+          ]
+        },
+        {
+          "index": 3,
+          "salt": "0x9b4845df69384577652271f592670a330858f9c0d9ae66071fc5a38e3a5f90fd",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #3\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000005003\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x2600d9039af9e31885114590c10b72d251cd5c827bf3ed3f34a9a74d50552831",
+          "proof": [
+            "0x5cf8343e08cdd0e4ea4108f1b05faf36a7407a021bc6566976f1a0aea251ff24",
+            "0xfae14878af8db85d16186d348419878d7f7a30b63c1ac835bb61bfbd1285b00f",
+            "0x9c82aef41b3d30a7224775cc61f41893d68c5b05f0abde7bde42e1eb80a5e3aa"
+          ]
+        },
+        {
+          "index": 4,
+          "salt": "0xf0ed698a1f855120efda991322e109335991defbf4854ec6767cb0524d8eb330",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #4\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000005004\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x9c82aef41b3d30a7224775cc61f41893d68c5b05f0abde7bde42e1eb80a5e3aa",
+          "proof": [
+            "0xaff8d5e2880f1a6f72e234c1c89f67280dbe1d9a34ca13d4f5307d7c7db7d603"
+          ]
+        }
+      ]
+    },
+    {
+      "size": 16,
+      "root": "0xf12acfb838726a065de8cadbbb919b4e8c624edd030005c9115b5ea690cee193",
+      "entries": [
+        {
+          "index": 0,
+          "salt": "0x6e61026ea2cbe1840e7f0fa912c29fc271ad7406d313fd9ae5677a9be5979741",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #0\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000016000\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x341eaf955aa4a1d7269bac20da246c73303e38b1a625bbf2449f10d4e50ea078",
+          "proof": [
+            "0x67f1557e975c5b4618affebd4e93ca753df808e50c69c23db6696b340f702048",
+            "0x5d5f0f2e7265e72344f1aa463dbe4f4456c3a4f1916bd13efdf2af34594795f2",
+            "0xdcce94f96f7834471e28c2da7b5130cda3c986b12434dd011495e2d7db404b0e",
+            "0x5c79a664fd618779e4904178e340c345fa29e2d0a017a34e7f2c88c9d7161c77"
+          ]
+        },
+        {
+          "index": 1,
+          "salt": "0x07d9bc1b1099c25638003ca2b1557ca3d4e7a472b537d3412778c736ac5aeed3",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #1\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000016001\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x67f1557e975c5b4618affebd4e93ca753df808e50c69c23db6696b340f702048",
+          "proof": [
+            "0x341eaf955aa4a1d7269bac20da246c73303e38b1a625bbf2449f10d4e50ea078",
+            "0x5d5f0f2e7265e72344f1aa463dbe4f4456c3a4f1916bd13efdf2af34594795f2",
+            "0xdcce94f96f7834471e28c2da7b5130cda3c986b12434dd011495e2d7db404b0e",
+            "0x5c79a664fd618779e4904178e340c345fa29e2d0a017a34e7f2c88c9d7161c77"
+          ]
+        },
+        {
+          "index": 2,
+          "salt": "0x818bba7a94f8f348fbf7cdfead06c3bf8a18888b23b31a6a581d39420287e314",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #2\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000016002\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0xb4ecc0775d0131ea116fc01897eeece173229c700491f0418027163d28bf603e",
+          "proof": [
+            "0x1f33029330809db592a09f55fa2977a67c28d81e3f148fc60843b4e7b44abb6e",
+            "0xa236924c353cace1e4a30dafff34907fc507c3a3ac74a7d8b75826c8d9b919df",
+            "0xdcce94f96f7834471e28c2da7b5130cda3c986b12434dd011495e2d7db404b0e",
+            "0x5c79a664fd618779e4904178e340c345fa29e2d0a017a34e7f2c88c9d7161c77"
+          ]
+        },
+        {
+          "index": 3,
+          "salt": "0xdb13cd4e89756a67c3b4531af53844c18600a09228268163ec0fb7375483fd4c",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #3\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000016003\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x1f33029330809db592a09f55fa2977a67c28d81e3f148fc60843b4e7b44abb6e",
+          "proof": [
+            "0xb4ecc0775d0131ea116fc01897eeece173229c700491f0418027163d28bf603e",
+            "0xa236924c353cace1e4a30dafff34907fc507c3a3ac74a7d8b75826c8d9b919df",
+            "0xdcce94f96f7834471e28c2da7b5130cda3c986b12434dd011495e2d7db404b0e",
+            "0x5c79a664fd618779e4904178e340c345fa29e2d0a017a34e7f2c88c9d7161c77"
+          ]
+        },
+        {
+          "index": 4,
+          "salt": "0xf22b93a04b758d8abd8581ba9ec4bdaaf3cdb8f4fb009a487ea59d7d6af2a5fb",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #4\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000016004\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x02710ec18aef7fcd5cdb5b1a8a53c9079235f3d11698ad86cf748059ee68926c",
+          "proof": [
+            "0x4da54cb31ba284c49a475d9250c2e97590d6d373a6298f321d968a16cb0db016",
+            "0x961eb310887f9e580b20a5608c29132bb47b604127d0789f13787cd5a661283f",
+            "0xcf1e3513eedfefb701bf3576494c1639588cbe8d059a4e8d5a2dd85b5ae6fe95",
+            "0x5c79a664fd618779e4904178e340c345fa29e2d0a017a34e7f2c88c9d7161c77"
+          ]
+        },
+        {
+          "index": 5,
+          "salt": "0x6b88bcf67f8d8efd7321f19c82d43533697c6bbb4d66335f8c0399162e2fb38f",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #5\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000016005\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x4da54cb31ba284c49a475d9250c2e97590d6d373a6298f321d968a16cb0db016",
+          "proof": [
+            "0x02710ec18aef7fcd5cdb5b1a8a53c9079235f3d11698ad86cf748059ee68926c",
+            "0x961eb310887f9e580b20a5608c29132bb47b604127d0789f13787cd5a661283f",
+            "0xcf1e3513eedfefb701bf3576494c1639588cbe8d059a4e8d5a2dd85b5ae6fe95",
+            "0x5c79a664fd618779e4904178e340c345fa29e2d0a017a34e7f2c88c9d7161c77"
+          ]
+        },
+        {
+          "index": 6,
+          "salt": "0x4a5c5c8b1073eb1053c1c2d78642545f44ae64af409176bff1a63bf9482695a7",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #6\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000016006\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0xd0b6e7c3faf3667ea32b54e12495ed1a5ff127934c5886e40d05d1b5bc7a58bf",
+          "proof": [
+            "0x95de628620c8aacc10e6ab458b529b0c334895159999a96f30e80b1864c47a0e",
+            "0xc8c8f32514f090b086d11d5b9880bb86f639c340d2988e8f46941e7b53f3dc28",
+            "0xcf1e3513eedfefb701bf3576494c1639588cbe8d059a4e8d5a2dd85b5ae6fe95",
+            "0x5c79a664fd618779e4904178e340c345fa29e2d0a017a34e7f2c88c9d7161c77"
+          ]
+        },
+        {
+          "index": 7,
+          "salt": "0xff7a0949c476e4bd4c9fff163c3c2c467dbac5abac6eb68ee35f900d7da4cc13",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #7\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000016007\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x95de628620c8aacc10e6ab458b529b0c334895159999a96f30e80b1864c47a0e",
+          "proof": [
+            "0xd0b6e7c3faf3667ea32b54e12495ed1a5ff127934c5886e40d05d1b5bc7a58bf",
+            "0xc8c8f32514f090b086d11d5b9880bb86f639c340d2988e8f46941e7b53f3dc28",
+            "0xcf1e3513eedfefb701bf3576494c1639588cbe8d059a4e8d5a2dd85b5ae6fe95",
+            "0x5c79a664fd618779e4904178e340c345fa29e2d0a017a34e7f2c88c9d7161c77"
+          ]
+        },
+        {
+          "index": 8,
+          "salt": "0xdd5e208db42bea2ec209ea63f8927f538c339ff76ed4c2b7bb654bbb352fec7e",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #8\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000016008\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x862a651f4d032a080893380b8d4efbcbf5d61444db5f40c52f346398eb7d67f6",
+          "proof": [
+            "0x804e70b38838601d77f429f08f69b6ee269922c0d0048c9b3a66dc1b7cc2a189",
+            "0x91e1545288d138cbda857f96ba37f11693056cc6f8b276c032397ac91da853ef",
+            "0xc7abc4a7c84970aaf7a8f49da65f8190d06627f38192e52777b89e34965245c7",
+            "0x12bbd826b40c5590b6f6d3bf3fd905139db847756ef2f39889fc863b656f8803"
+          ]
+        },
+        {
+          "index": 9,
+          "salt": "0x578b861070597b08028037c2f57712578eac257a8cf648637839428dd939b76e",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #9\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000016009\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x804e70b38838601d77f429f08f69b6ee269922c0d0048c9b3a66dc1b7cc2a189",
+          "proof": [
+            "0x862a651f4d032a080893380b8d4efbcbf5d61444db5f40c52f346398eb7d67f6",
+            "0x91e1545288d138cbda857f96ba37f11693056cc6f8b276c032397ac91da853ef",
+            "0xc7abc4a7c84970aaf7a8f49da65f8190d06627f38192e52777b89e34965245c7",
+            "0x12bbd826b40c5590b6f6d3bf3fd905139db847756ef2f39889fc863b656f8803"
+          ]
+        },
+        {
+          "index": 10,
+          "salt": "0x745672069c9715ff372951923529b76ce8fa948dba77a28a9e40e25d5ab38c29",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #10\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000016010\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x2ea681c1d4095776d0e3e0aa75f439e48e044eff41ebbc028aca14685534c56c",
+          "proof": [
+            "0x279d69c2b0b49ffed0a210e9507d26329dfb94c02ffb732e3a59667a72391a90",
+            "0xbc0651fa92264562baaf1463c687907820d262e5d9666845d2419c9145256d4d",
+            "0xc7abc4a7c84970aaf7a8f49da65f8190d06627f38192e52777b89e34965245c7",
+            "0x12bbd826b40c5590b6f6d3bf3fd905139db847756ef2f39889fc863b656f8803"
+          ]
+        },
+        {
+          "index": 11,
+          "salt": "0x96c8cd058614b4f72c500904b139ffa7540fad893a2ee26d43ef31d0a7d280bd",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #11\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000016011\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x279d69c2b0b49ffed0a210e9507d26329dfb94c02ffb732e3a59667a72391a90",
+          "proof": [
+            "0x2ea681c1d4095776d0e3e0aa75f439e48e044eff41ebbc028aca14685534c56c",
+            "0xbc0651fa92264562baaf1463c687907820d262e5d9666845d2419c9145256d4d",
+            "0xc7abc4a7c84970aaf7a8f49da65f8190d06627f38192e52777b89e34965245c7",
+            "0x12bbd826b40c5590b6f6d3bf3fd905139db847756ef2f39889fc863b656f8803"
+          ]
+        },
+        {
+          "index": 12,
+          "salt": "0xd17007f2d37c5a7351d14e267d63f8db34c7ddf14629e27c3f382be376f1b896",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #12\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000016012\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0xfe80c60941e0cece35742b13fc40bc2de697ca8f98b6d602254068f0bbd536e9",
+          "proof": [
+            "0x63686f69911f1d82670180902c7a82da9e23c7f54a38fc79c2baf736b2524682",
+            "0xf50452ccb8294dd257cc3d5e218f5ed4b21ad3e7c97531a649c80fa1c6abb57e",
+            "0x770936d37d8b359e29204f9911cb4cdac421c467de20a1cda7eba8bcc987292b",
+            "0x12bbd826b40c5590b6f6d3bf3fd905139db847756ef2f39889fc863b656f8803"
+          ]
+        },
+        {
+          "index": 13,
+          "salt": "0x93a63e2367d724bde60e6dace09a3f576cdd2d826c851f8b11ceb9109afbf518",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #13\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000016013\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x63686f69911f1d82670180902c7a82da9e23c7f54a38fc79c2baf736b2524682",
+          "proof": [
+            "0xfe80c60941e0cece35742b13fc40bc2de697ca8f98b6d602254068f0bbd536e9",
+            "0xf50452ccb8294dd257cc3d5e218f5ed4b21ad3e7c97531a649c80fa1c6abb57e",
+            "0x770936d37d8b359e29204f9911cb4cdac421c467de20a1cda7eba8bcc987292b",
+            "0x12bbd826b40c5590b6f6d3bf3fd905139db847756ef2f39889fc863b656f8803"
+          ]
+        },
+        {
+          "index": 14,
+          "salt": "0xbf307ac1bdfed78557526992b4e4ae585be91d795b5eba3b1725a31f9d45bbf2",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #14\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000016014\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x6bc949812c4e7ff8a4467e440c7d81ee115b3838a8b3540c2b8f2cb942f1aed0",
+          "proof": [
+            "0x2f5091b9b33ef0d5902245e472ac701b8e1c4819f768ec079c5623b80dbbe98e",
+            "0x64ccd8332765e570e474d8e7b6d6790ec59fe29e3354e3b67b963e2d542a79b2",
+            "0x770936d37d8b359e29204f9911cb4cdac421c467de20a1cda7eba8bcc987292b",
+            "0x12bbd826b40c5590b6f6d3bf3fd905139db847756ef2f39889fc863b656f8803"
+          ]
+        },
+        {
+          "index": 15,
+          "salt": "0xcda8767af400899a886b6c7da368724c2e635f2d8876057735701abb79d51938",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #15\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000016015\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x2f5091b9b33ef0d5902245e472ac701b8e1c4819f768ec079c5623b80dbbe98e",
+          "proof": [
+            "0x6bc949812c4e7ff8a4467e440c7d81ee115b3838a8b3540c2b8f2cb942f1aed0",
+            "0x64ccd8332765e570e474d8e7b6d6790ec59fe29e3354e3b67b963e2d542a79b2",
+            "0x770936d37d8b359e29204f9911cb4cdac421c467de20a1cda7eba8bcc987292b",
+            "0x12bbd826b40c5590b6f6d3bf3fd905139db847756ef2f39889fc863b656f8803"
+          ]
+        }
+      ]
+    },
+    {
+      "size": 17,
+      "root": "0x8f72ee10f04c9b7de4f79a52f755359458eb60256a1cec55006935a8f1cb8ea9",
+      "entries": [
+        {
+          "index": 0,
+          "salt": "0x5466bcfd0c9b8bedaeefa371d9b3566b595e1b3eec5b21df6d65b40d1b224cc8",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #0\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000017000\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x234a27cfd130c1b41700c8ca87898724e7701d1afb20300d94949e4707b8a7db",
+          "proof": [
+            "0x3dc9cdef1c3a1d81f4acb63d0576dd0ba2bf630915c09e0278a4078bc71775d6",
+            "0x5642a656fe9ce4498ced963f68c5128497e866ad65ba3f05b0eca4a7becb698c",
+            "0xddb3268c9a81bd6753723ff07da059d48fd4c0717f320bc100cace29adf0aaeb",
+            "0x40dc757f0ca34fe82b84767205fa2d3b64d078c2f08807ffd400dcbc5c473a3e",
+            "0xca3d9c8c8c30d28b853672115cf0896d4a878c96deaa7d6ec066096d2735994e"
+          ]
+        },
+        {
+          "index": 1,
+          "salt": "0x026e99a2f0ff546066a7e7992b73c9114baad303bcc12cb59cc883d15e187064",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #1\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000017001\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x3dc9cdef1c3a1d81f4acb63d0576dd0ba2bf630915c09e0278a4078bc71775d6",
+          "proof": [
+            "0x234a27cfd130c1b41700c8ca87898724e7701d1afb20300d94949e4707b8a7db",
+            "0x5642a656fe9ce4498ced963f68c5128497e866ad65ba3f05b0eca4a7becb698c",
+            "0xddb3268c9a81bd6753723ff07da059d48fd4c0717f320bc100cace29adf0aaeb",
+            "0x40dc757f0ca34fe82b84767205fa2d3b64d078c2f08807ffd400dcbc5c473a3e",
+            "0xca3d9c8c8c30d28b853672115cf0896d4a878c96deaa7d6ec066096d2735994e"
+          ]
+        },
+        {
+          "index": 2,
+          "salt": "0x35b8af738962b335f6133f9fed44b480d22d3dd4e778347bc29ceffebfc9400d",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #2\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000017002\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0xac4482313668128168bf3e9a8525a33b926cd02ae99a5986c6df9f1f377d5357",
+          "proof": [
+            "0x4606c69144d4d50cdf8ea85bd1c4cb9fc6f768a1f839fe7f4bbcb9cb82159d85",
+            "0x2dcce651336be47fad1bfaad0b34709706a3a9a21f0d2e10bea474feb2fce1de",
+            "0xddb3268c9a81bd6753723ff07da059d48fd4c0717f320bc100cace29adf0aaeb",
+            "0x40dc757f0ca34fe82b84767205fa2d3b64d078c2f08807ffd400dcbc5c473a3e",
+            "0xca3d9c8c8c30d28b853672115cf0896d4a878c96deaa7d6ec066096d2735994e"
+          ]
+        },
+        {
+          "index": 3,
+          "salt": "0x81ad77db7ab9c31c2b0a21395d2d04065389a70adc6dac822fb0695c96746d87",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #3\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000017003\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x4606c69144d4d50cdf8ea85bd1c4cb9fc6f768a1f839fe7f4bbcb9cb82159d85",
+          "proof": [
+            "0xac4482313668128168bf3e9a8525a33b926cd02ae99a5986c6df9f1f377d5357",
+            "0x2dcce651336be47fad1bfaad0b34709706a3a9a21f0d2e10bea474feb2fce1de",
+            "0xddb3268c9a81bd6753723ff07da059d48fd4c0717f320bc100cace29adf0aaeb",
+            "0x40dc757f0ca34fe82b84767205fa2d3b64d078c2f08807ffd400dcbc5c473a3e",
+            "0xca3d9c8c8c30d28b853672115cf0896d4a878c96deaa7d6ec066096d2735994e"
+          ]
+        },
+        {
+          "index": 4,
+          "salt": "0x6418bf4ba6349dd5bda5ea05f40ed6acd69b1e81b59c970217f69b48f710a7d9",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #4\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000017004\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x16a1b7604597c412d4ab209ba99014697bb1d38f689769ac2cd9e2a5709b6cf5",
+          "proof": [
+            "0x28c75ea628e4a41652090a2048811c9de623db50a7f5ced13e6899686b944c60",
+            "0xda93a11947707df3f9b2e7d4ed2e6421a9aa2fc7f8cbec65f4619808805d3f16",
+            "0x55ea1becef42e1d85b2032360eded58129b9ae4b1db1e8f0d5dc699a202198c0",
+            "0x40dc757f0ca34fe82b84767205fa2d3b64d078c2f08807ffd400dcbc5c473a3e",
+            "0xca3d9c8c8c30d28b853672115cf0896d4a878c96deaa7d6ec066096d2735994e"
+          ]
+        },
+        {
+          "index": 5,
+          "salt": "0x3cf64c23a8a498c8dc5167124afdbbfacd4ea38f95b52f2774ffc7b073885bc2",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #5\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000017005\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x28c75ea628e4a41652090a2048811c9de623db50a7f5ced13e6899686b944c60",
+          "proof": [
+            "0x16a1b7604597c412d4ab209ba99014697bb1d38f689769ac2cd9e2a5709b6cf5",
+            "0xda93a11947707df3f9b2e7d4ed2e6421a9aa2fc7f8cbec65f4619808805d3f16",
+            "0x55ea1becef42e1d85b2032360eded58129b9ae4b1db1e8f0d5dc699a202198c0",
+            "0x40dc757f0ca34fe82b84767205fa2d3b64d078c2f08807ffd400dcbc5c473a3e",
+            "0xca3d9c8c8c30d28b853672115cf0896d4a878c96deaa7d6ec066096d2735994e"
+          ]
+        },
+        {
+          "index": 6,
+          "salt": "0x487415894bff083a29231590535692d90c4f483235c014f06cf6aa99dba84fc5",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #6\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000017006\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0xee114451f7a184245962a6093d83291036f4b727265978abf4176e97dd6348f6",
+          "proof": [
+            "0xe43cb49075c3f63dc5eac057a504337647460bd5ff6f674609d79c00c8f977a2",
+            "0x018d0ae7d81889c05f4cef7c84fbf863a2d3647cf1d5d9280f7040c75c2b082c",
+            "0x55ea1becef42e1d85b2032360eded58129b9ae4b1db1e8f0d5dc699a202198c0",
+            "0x40dc757f0ca34fe82b84767205fa2d3b64d078c2f08807ffd400dcbc5c473a3e",
+            "0xca3d9c8c8c30d28b853672115cf0896d4a878c96deaa7d6ec066096d2735994e"
+          ]
+        },
+        {
+          "index": 7,
+          "salt": "0x44be34d187c618535738fc4809ebe39fe7146bc48e27fb7c7fb684839f6db138",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #7\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000017007\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0xe43cb49075c3f63dc5eac057a504337647460bd5ff6f674609d79c00c8f977a2",
+          "proof": [
+            "0xee114451f7a184245962a6093d83291036f4b727265978abf4176e97dd6348f6",
+            "0x018d0ae7d81889c05f4cef7c84fbf863a2d3647cf1d5d9280f7040c75c2b082c",
+            "0x55ea1becef42e1d85b2032360eded58129b9ae4b1db1e8f0d5dc699a202198c0",
+            "0x40dc757f0ca34fe82b84767205fa2d3b64d078c2f08807ffd400dcbc5c473a3e",
+            "0xca3d9c8c8c30d28b853672115cf0896d4a878c96deaa7d6ec066096d2735994e"
+          ]
+        },
+        {
+          "index": 8,
+          "salt": "0x0252aad50ed5f5b8913199740141442240b267eeb154018b3aa755bba926ef7b",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #8\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000017008\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x22716a91135703952b7e45dcbd224ae77e177946a6a590fdcd4822e110dd8f5c",
+          "proof": [
+            "0x93b663921e01b28d69f4d457e195e6a22e831057a18a6c8906e2914c2ad0ce25",
+            "0xc331ce3a0f833f10f1e7eb524d2900208c2118b4cb31667423cf85df27b8edfb",
+            "0x7f40536f20597332bf36bb96a22a46f656b242504cc711e7aca817415eb50772",
+            "0x745dfb8fae9858b4518f653b97c1f7847e5ff170425fe65ca188d122d09fe8a8",
+            "0xca3d9c8c8c30d28b853672115cf0896d4a878c96deaa7d6ec066096d2735994e"
+          ]
+        },
+        {
+          "index": 9,
+          "salt": "0xb22304f698994176c349780e6a39e61dd12597dbe797ce496d91473a4993f849",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #9\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000017009\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x93b663921e01b28d69f4d457e195e6a22e831057a18a6c8906e2914c2ad0ce25",
+          "proof": [
+            "0x22716a91135703952b7e45dcbd224ae77e177946a6a590fdcd4822e110dd8f5c",
+            "0xc331ce3a0f833f10f1e7eb524d2900208c2118b4cb31667423cf85df27b8edfb",
+            "0x7f40536f20597332bf36bb96a22a46f656b242504cc711e7aca817415eb50772",
+            "0x745dfb8fae9858b4518f653b97c1f7847e5ff170425fe65ca188d122d09fe8a8",
+            "0xca3d9c8c8c30d28b853672115cf0896d4a878c96deaa7d6ec066096d2735994e"
+          ]
+        },
+        {
+          "index": 10,
+          "salt": "0x444ce84541e40c58e0572683441904639f359c0ff5e4a6912da274fa6ca41faf",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #10\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000017010\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x57a9bd9b422e924cdf9851ef907e3ff2e9bb05d7bc74a76dd558f7bb6758c84d",
+          "proof": [
+            "0x16ec5fbf5d08f98e1f1c521568a830bd7263e6d0e6d51fc8cc0604d279224ccb",
+            "0xdd706a0adf3d7437920e45524c95a2bf61817845d9009a53762060c80102630b",
+            "0x7f40536f20597332bf36bb96a22a46f656b242504cc711e7aca817415eb50772",
+            "0x745dfb8fae9858b4518f653b97c1f7847e5ff170425fe65ca188d122d09fe8a8",
+            "0xca3d9c8c8c30d28b853672115cf0896d4a878c96deaa7d6ec066096d2735994e"
+          ]
+        },
+        {
+          "index": 11,
+          "salt": "0xdeb77198d76b374879268dea5648bf2a3ec0c0cecdca816fea100a6ab4440ad7",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #11\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000017011\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x16ec5fbf5d08f98e1f1c521568a830bd7263e6d0e6d51fc8cc0604d279224ccb",
+          "proof": [
+            "0x57a9bd9b422e924cdf9851ef907e3ff2e9bb05d7bc74a76dd558f7bb6758c84d",
+            "0xdd706a0adf3d7437920e45524c95a2bf61817845d9009a53762060c80102630b",
+            "0x7f40536f20597332bf36bb96a22a46f656b242504cc711e7aca817415eb50772",
+            "0x745dfb8fae9858b4518f653b97c1f7847e5ff170425fe65ca188d122d09fe8a8",
+            "0xca3d9c8c8c30d28b853672115cf0896d4a878c96deaa7d6ec066096d2735994e"
+          ]
+        },
+        {
+          "index": 12,
+          "salt": "0xa59e9f4f682aa9f5c5bc616806acbafde1c74e5f285df3b6092eef18bb1f5c45",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #12\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000017012\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0xc4f76fefabd93bd591ff81e59d88a121c720ed1a419d59c5d197ff8b8ad6467a",
+          "proof": [
+            "0x329319318a6a5cad8ee97da29f09d65af1c7dc231b3372c8aa2d00c6c7cbac5d",
+            "0x983d33901cd7c7d48c3abeaf4f6aa27779911b73dfcb8fc355a478b871e8328e",
+            "0xf23139711709d31a543b12602e6f70bb65809bb4c42805c867cc5a3f3c37c70d",
+            "0x745dfb8fae9858b4518f653b97c1f7847e5ff170425fe65ca188d122d09fe8a8",
+            "0xca3d9c8c8c30d28b853672115cf0896d4a878c96deaa7d6ec066096d2735994e"
+          ]
+        },
+        {
+          "index": 13,
+          "salt": "0x63e263fd991f70c8661de9d79c4cb50aa74bc5ee9d37618362c18d7af8335eb4",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #13\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000017013\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x329319318a6a5cad8ee97da29f09d65af1c7dc231b3372c8aa2d00c6c7cbac5d",
+          "proof": [
+            "0xc4f76fefabd93bd591ff81e59d88a121c720ed1a419d59c5d197ff8b8ad6467a",
+            "0x983d33901cd7c7d48c3abeaf4f6aa27779911b73dfcb8fc355a478b871e8328e",
+            "0xf23139711709d31a543b12602e6f70bb65809bb4c42805c867cc5a3f3c37c70d",
+            "0x745dfb8fae9858b4518f653b97c1f7847e5ff170425fe65ca188d122d09fe8a8",
+            "0xca3d9c8c8c30d28b853672115cf0896d4a878c96deaa7d6ec066096d2735994e"
+          ]
+        },
+        {
+          "index": 14,
+          "salt": "0x47f3fd9fe8b8e29ebe508480208e0903c36ae4618166a7e5c0a4c85fb6610cb4",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #14\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000017014\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x864c18557c9afe7d01adef8a5332f0fc804a920fdad1c79182ab11c0f54d4de6",
+          "proof": [
+            "0x1da4a2ad30eb5f3f57df0129142e52e0fe741890c525bfbdfb98e5d03ed8e670",
+            "0xda5be99e4740a2d92b7ebab80ede0e396247bb169802caf9de1547cb0794ed2d",
+            "0xf23139711709d31a543b12602e6f70bb65809bb4c42805c867cc5a3f3c37c70d",
+            "0x745dfb8fae9858b4518f653b97c1f7847e5ff170425fe65ca188d122d09fe8a8",
+            "0xca3d9c8c8c30d28b853672115cf0896d4a878c96deaa7d6ec066096d2735994e"
+          ]
+        },
+        {
+          "index": 15,
+          "salt": "0x536d5ad669b6a5be9dd9698d87f22e846ed795240684cb20040109af7a075ff9",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Jānis Kalniņš #15\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000017015\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0x1da4a2ad30eb5f3f57df0129142e52e0fe741890c525bfbdfb98e5d03ed8e670",
+          "proof": [
+            "0x864c18557c9afe7d01adef8a5332f0fc804a920fdad1c79182ab11c0f54d4de6",
+            "0xda5be99e4740a2d92b7ebab80ede0e396247bb169802caf9de1547cb0794ed2d",
+            "0xf23139711709d31a543b12602e6f70bb65809bb4c42805c867cc5a3f3c37c70d",
+            "0x745dfb8fae9858b4518f653b97c1f7847e5ff170425fe65ca188d122d09fe8a8",
+            "0xca3d9c8c8c30d28b853672115cf0896d4a878c96deaa7d6ec066096d2735994e"
+          ]
+        },
+        {
+          "index": 16,
+          "salt": "0x632728144c5706c0a83359b8a7b70d1953d85fe5b05b9e644e29ee6e26f025d1",
+          "canonicalPayload": "{\"@context\":[\"https://www.w3.org/ns/credentials/v2\"],\"credentialSubject\":{\"achievement\":{\"award\":\"Master of Science in Computer Science\",\"eqfLevel\":7,\"programme\":\"Computer Science\"},\"name\":\"Līga Bērziņa #16\"},\"id\":\"urn:uuid:00000000-0000-4000-8000-000000017016\",\"issuer\":{\"id\":\"urn:lu-bc:eip155:31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512:institution:1\",\"name\":\"University of Latvia\"},\"type\":[\"VerifiableCredential\",\"AcademicDiplomaCredential\"],\"validFrom\":\"2026-06-20T00:00:00Z\"}",
+          "leaf": "0xca3d9c8c8c30d28b853672115cf0896d4a878c96deaa7d6ec066096d2735994e",
+          "proof": [
+            "0x08235053bab9fd88766c7fa779700c0ba09822566f16907703eb2492743e5ae3"
+          ]
+        }
+      ]
+    }
+  ]
+}

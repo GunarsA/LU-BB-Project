@@ -1,0 +1,98 @@
+services:
+  anvil:
+    build:
+      context: ./contracts
+      dockerfile: Dockerfile
+    command: >
+      anvil
+      --host 0.0.0.0
+      --port 8545
+      --chain-id 31337
+      --accounts 10
+      --balance 10000
+      --mnemonic "test test test test test test test test test test test junk"
+    ports:
+      - "8545:8545"
+    healthcheck:
+      test: ["CMD-SHELL", "cast block-number --rpc-url http://127.0.0.1:8545 > /dev/null 2>&1"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  deploy-local:
+    build:
+      context: ./contracts
+      dockerfile: Dockerfile
+    depends_on:
+      anvil:
+        condition: service_healthy
+    volumes:
+      - ./contracts:/app
+      - ./deployments:/deployments
+    environment:
+      RPC_URL: http://anvil:8545
+      DEPLOYMENTS_OUT: /deployments/local.json
+    command: >
+      sh -c "forge script script/DeployLocal.s.sol:DeployLocalScript
+      --rpc-url http://anvil:8545
+      --broadcast
+      -vv"
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    depends_on:
+      deploy-local:
+        condition: service_completed_successfully
+    ports:
+      - "5173:80"
+    volumes:
+      - ./deployments:/usr/share/nginx/deployments:ro
+      - ./results/benchmarks:/usr/share/nginx/benchmarks:ro
+
+  foundry:
+    build:
+      context: ./contracts
+      dockerfile: Dockerfile
+    profiles: ["tools"]
+    volumes:
+      - ./contracts:/app
+      - ./deployments:/deployments
+      - ./test-vectors:/test-vectors
+    working_dir: /app
+    command: ["forge", "test", "-vvv", "--gas-report"]
+
+  core-test:
+    build:
+      context: .
+      dockerfile: docker/node.Dockerfile
+    profiles: ["tools"]
+    depends_on:
+      deploy-local:
+        condition: service_completed_successfully
+    volumes:
+      - ./deployments:/workspace/deployments:ro
+      - ./test-vectors:/workspace/test-vectors
+    environment:
+      RPC_URL: http://anvil:8545
+      DEPLOYMENT_FILE: /workspace/deployments/local.json
+    command: ["pnpm", "test"]
+
+  bench:
+    build:
+      context: .
+      dockerfile: docker/node.Dockerfile
+    profiles: ["tools"]
+    depends_on:
+      deploy-local:
+        condition: service_completed_successfully
+    volumes:
+      - ./deployments:/workspace/deployments:ro
+      - ./results:/workspace/results
+      - ./test-vectors:/workspace/test-vectors
+    environment:
+      RPC_URL: http://anvil:8545
+      DEPLOYMENT_FILE: /workspace/deployments/local.json
+      RESULTS_DIR: /workspace/results/benchmarks
+    command: ["pnpm", "bench"]

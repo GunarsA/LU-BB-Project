@@ -1,0 +1,32 @@
+# Course materials & local planning docs (kept out of git)
+Docs/
+Example Docs/
+PLAN_README.md
+
+# Node / JS / TS
+node_modules/
+dist/
+build/
+!paper/build/
+!paper/build/*.pdf
+.vite/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Foundry / Solidity
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+deployments/local.json
+
+# Benchmark & generated temp outputs
+.env
+.env.local
+tmp-demo/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

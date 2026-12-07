@@ -1,0 +1,22 @@
+{
+  "name": "lu-blockchain",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "test": "pnpm --filter @lu-bc/core test",
+    "typecheck": "pnpm -r typecheck",
+    "abi:sync": "tsx scripts/sync-abi.ts",
+    "vectors:gen": "tsx packages/core/src/scripts/generateVectors.ts",
+    "cli": "pnpm --filter @lu-bc/cli exec tsx src/index.ts",
+    "bench": "pnpm --filter @lu-bc/benchmark exec tsx src/run.ts",
+    "dev:web": "pnpm --filter @lu-bc/web dev",
+    "build:web": "pnpm --filter @lu-bc/web build",
+    "paper:build": "typst compile --root . --font-path packages/core/assets/fonts paper/paper.typ paper/build/paper.pdf && typst compile --root . --font-path packages/core/assets/fonts paper/slides.typ paper/build/slides.pdf && typst compile --root . --font-path packages/core/assets/fonts paper/stack.typ paper/build/stack.pdf"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}

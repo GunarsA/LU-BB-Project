@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460">
+  <defs>
+    <style>
+      .title { font: 700 15px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #143056; }
+      .sec { font: 700 11px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #0f737a; }
+      .node-t { font: 700 11px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #102a43; }
+      .node-s { font: 400 9.3px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #486581; }
+      .mono { font: 600 9.4px "Consolas", "DejaVu Sans Mono", monospace; fill: #143056; }
+      .mono-sm { font: 600 8.8px "Consolas", "DejaVu Sans Mono", monospace; fill: #0f737a; }
+      .warn { font: 600 9.5px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #9a5b00; }
+      .ok { font: 600 9.5px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #146c43; }
+      .red-t { font: 700 11px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #b42318; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1.5 L9,5 L0,8.5 z" fill="#143056"/>
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1.5 L9,5 L0,8.5 z" fill="#0f737a"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1.5 L9,5 L0,8.5 z" fill="#9a5b00"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="460" fill="#ffffff"/>
+  <text x="480" y="26" class="title" text-anchor="middle">Domain-Separated Salted SHA-256 Merkle Batching &amp; Odd-Node Promotion (N = 3 Example)</text>
+
+  <!-- Left panel: Tree construction -->
+  <rect x="18" y="42" width="560" height="402" rx="8" fill="#fafcfe" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="34" y="64" class="sec">A. OFF-CHAIN TREE &amp; ON-CHAIN ROOT ANCHORING</text>
+
+  <!-- On-chain Root box -->
+  <rect x="174" y="78" width="248" height="54" rx="7" fill="#e6f4f5" stroke="#0f737a" stroke-width="2"/>
+  <text x="298" y="98" class="node-t" text-anchor="middle">Merkle Root R (Anchored On-Chain)</text>
+  <text x="298" y="114" class="mono-sm" text-anchor="middle">sha256(0x01 || sort(H_01, H_2))</text>
+  <text x="298" y="126" class="node-s" text-anchor="middle">1 tx / cohort · 32 bytes stored</text>
+
+  <!-- Level 1 nodes -->
+  <rect x="78" y="176" width="184" height="48" rx="6" fill="#edf2f8" stroke="#143056" stroke-width="1.5"/>
+  <text x="170" y="196" class="node-t" text-anchor="middle">Internal Node H_01</text>
+  <text x="170" y="213" class="mono" text-anchor="middle">sha256(0x01 || sort(H_0, H_1))</text>
+
+  <!-- Promoted H_2 (sibling in proof for H_0) -->
+  <rect x="366" y="176" width="174" height="48" rx="6" fill="#fff6e5" stroke="#9a5b00" stroke-width="1.6"/>
+  <text x="453" y="195" class="node-t" text-anchor="middle">H_2 (Promoted Unchanged)</text>
+  <text x="453" y="210" class="warn" text-anchor="middle">Proof Step 2 · Never Duplicated</text>
+
+  <!-- Edges Level 1 -> Root -->
+  <line x1="170" y1="176" x2="262" y2="134" stroke="#0f737a" stroke-width="1.8" marker-end="url(#arr-t)"/>
+  <line x1="453" y1="176" x2="338" y2="134" stroke="#9a5b00" stroke-width="1.8" marker-end="url(#arr-a)"/>
+
+  <!-- Level 0 Leaves -->
+  <!-- H_0 (Target credential) -->
+  <rect x="34" y="274" width="154" height="54" rx="6" fill="#e7f6ee" stroke="#146c43" stroke-width="1.8"/>
+  <text x="111" y="294" class="node-t" text-anchor="middle">Leaf H_0 (Target)</text>
+  <text x="111" y="309" class="mono" text-anchor="middle">sha256(0x00||s_0||JCS_0)</text>
+  <text x="111" y="322" class="ok" text-anchor="middle">Graduate A</text>
+
+  <!-- H_1 (Sibling 1 in proof) -->
+  <rect x="204" y="274" width="154" height="54" rx="6" fill="#fff6e5" stroke="#9a5b00" stroke-width="1.6"/>
+  <text x="281" y="294" class="node-t" text-anchor="middle">Leaf H_1 (Sibling)</text>
+  <text x="281" y="309" class="mono" text-anchor="middle">sha256(0x00||s_1||JCS_1)</text>
+  <text x="281" y="322" class="warn" text-anchor="middle">Proof Step 1 (Salted)</text>
+
+  <!-- H_2 (Unpaired leaf promoted straight up) -->
+  <rect x="384" y="274" width="154" height="54" rx="6" fill="#f8fafc" stroke="#627d98" stroke-width="1.4"/>
+  <text x="461" y="294" class="node-t" text-anchor="middle">Leaf H_2 (Odd Leaf)</text>
+  <text x="461" y="309" class="mono" text-anchor="middle">sha256(0x00||s_2||JCS_2)</text>
+  <text x="461" y="322" class="node-s" text-anchor="middle">Graduate C</text>
+
+  <!-- Edges Level 0 -> Level 1 -->
+  <line x1="111" y1="274" x2="150" y2="226" stroke="#0f737a" stroke-width="1.8" marker-end="url(#arr-t)"/>
+  <line x1="281" y1="274" x2="194" y2="226" stroke="#9a5b00" stroke-width="1.8" marker-end="url(#arr-a)"/>
+  <line x1="461" y1="274" x2="455" y2="226" stroke="#627d98" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+
+  <!-- Off-chain payload box feeding H_0 -->
+  <rect x="34" y="356" width="528" height="74" rx="6" fill="#ffffff" stroke="#146c43" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="46" y="375" class="ok">Canonical Leaf Input (Strictly Off-Chain · Never Sent to Ledger):</text>
+  <text x="46" y="393" class="mono">H_i = SHA-256( 0x00 || salt_256bit || UTF8(RFC8785_JCS(VC_without_proof)) )</text>
+  <text x="46" y="410" class="node-s">• 256-bit random salt blocks pre-image brute-forcing of low-entropy diploma fields (~10⁵ combos).</text>
+  <text x="46" y="423" class="node-s">• Domain prefixes (0x00 vs 0x01) block second-pre-image forgery; odd promotion avoids CVE-2012-2459.</text>
+  <line x1="111" y1="356" x2="111" y2="330" stroke="#146c43" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Right panel: Proof verification & Revocation -->
+  <rect x="594" y="42" width="348" height="402" rx="8" fill="#fafcfe" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="610" y="64" class="sec">B. VERIFICATION &amp; SALTED REVOCATION</text>
+
+  <!-- Graduate A proof box -->
+  <rect x="610" y="78" width="316" height="106" rx="6" fill="#ffffff" stroke="#143056" stroke-width="1.3"/>
+  <text x="624" y="98" class="node-t">Graduate A&apos;s Proof Package (JSON / Embedded PDF)</text>
+  <text x="624" y="116" class="mono">salt:  0x&lt;32 random bytes&gt;</text>
+  <text x="624" y="132" class="mono">proof: [ H_1, H_2 ]  (64 raw bytes)</text>
+  <text x="624" y="149" class="node-s">• Sorted-pair hashing removes left/right direction bits.</text>
+  <text x="624" y="164" class="node-s">• For N = 1,024: 10 hashes = 320 B raw (1,691 B JSON).</text>
+  <text x="624" y="178" class="node-s">• Other graduates&apos; data is never exposed or needed.</text>
+
+  <!-- Verification steps -->
+  <rect x="610" y="198" width="316" height="122" rx="6" fill="#e7f6ee" stroke="#9ed9ba" stroke-width="1.3"/>
+  <text x="624" y="218" class="ok">Browser Verifier (Zero-Gas eth_call):</text>
+  <text x="624" y="236" class="node-s">1. Recompute H_0 = sha256(0x00 || s_0 || JCS_0).</text>
+  <text x="624" y="252" class="node-s">2. Recompute H_01 = sha256(0x01 || sort(H_0, H_1)).</text>
+  <text x="624" y="268" class="node-s">3. Recompute R&apos; = sha256(0x01 || sort(H_01, H_2)).</text>
+  <text x="624" y="284" class="node-s">4. Assert R&apos; == on-chain batch root R &amp; proof shape.</text>
+  <text x="624" y="300" class="node-s">5. Assert issuer.id == batch.institutionId &amp; !revoked.</text>
+  <text x="624" y="314" class="mono-sm">Solidity–TypeScript parity locked by MerkleParity.t.sol</text>
+
+  <!-- Revocation box -->
+  <rect x="610" y="334" width="316" height="96" rx="6" fill="#fef0ef" stroke="#f3bbb7" stroke-width="1.3"/>
+  <text x="624" y="354" class="red-t">Append-Only Salted Revocation On-Chain</text>
+  <text x="624" y="372" class="mono">revokedAt[batchId][H_0] = block.timestamp</text>
+  <text x="624" y="390" class="node-s">• Stores only salted H_0 (reveals no graduate details).</text>
+  <text x="624" y="405" class="node-s">• Preserves original batch root &amp; anchoredAt history.</text>
+  <text x="624" y="420" class="node-s">• Scoped to batch owner; blocked if issuer suspended.</text>
+</svg>

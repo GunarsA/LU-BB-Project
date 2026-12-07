@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 650" width="980" height="650">
+  <defs>
+    <style>
+      .title { font: 700 15px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #143056; }
+      .lifeline-t { font: 700 11px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+      .lifeline-s { font: 400 9px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #d9e6f2; }
+      .frame-lbl { font: 700 10.5px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+      .msg-t { font: 600 10px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #102a43; }
+      .msg-m { font: 600 8.9px "Consolas", "DejaVu Sans Mono", monospace; fill: #0f737a; }
+      .msg-r { font: 600 8.8px "Consolas", "DejaVu Sans Mono", monospace; fill: #b42318; }
+      .msg-g { font: 600 8.9px "Consolas", "DejaVu Sans Mono", monospace; fill: #146c43; }
+      .note { font: 600 9.2px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #486581; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1.5 L9,5 L0,8.5 z" fill="#143056"/>
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1.5 L9,5 L0,8.5 z" fill="#0f737a"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1.5 L9,5 L0,8.5 z" fill="#b42318"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1.5 L9,5 L0,8.5 z" fill="#146c43"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="650" fill="#ffffff"/>
+  <text x="490" y="26" class="title" text-anchor="middle">Runtime Sequence: Batch Issuance, Zero-Gas Verification &amp; Key-Compromise Response</text>
+
+  <!-- 5 Lifelines: X = 110, 300, 490, 680, 870 -->
+  <!-- Headers -->
+  <rect x="34" y="42" width="152" height="42" rx="6" fill="#0f737a"/>
+  <text x="110" y="60" class="lifeline-t" text-anchor="middle">National Authority</text>
+  <text x="110" y="74" class="lifeline-s" text-anchor="middle">AIC (LV · Tier 1)</text>
+
+  <rect x="224" y="42" width="152" height="42" rx="6" fill="#143056"/>
+  <text x="300" y="60" class="lifeline-t" text-anchor="middle">University Issuer</text>
+  <text x="300" y="74" class="lifeline-s" text-anchor="middle">LU (Key K1 → K2)</text>
+
+  <rect x="414" y="42" width="152" height="42" rx="6" fill="#334e68"/>
+  <text x="490" y="60" class="lifeline-t" text-anchor="middle">CredentialRegistry</text>
+  <text x="490" y="74" class="lifeline-s" text-anchor="middle">Solidity Contract (EVM)</text>
+
+  <rect x="604" y="42" width="152" height="42" rx="6" fill="#143056"/>
+  <text x="680" y="60" class="lifeline-t" text-anchor="middle">Graduate</text>
+  <text x="680" y="74" class="lifeline-s" text-anchor="middle">PDF + Embedded JSON</text>
+
+  <rect x="794" y="42" width="152" height="42" rx="6" fill="#146c43"/>
+  <text x="870" y="60" class="lifeline-t" text-anchor="middle">Verifier Browser</text>
+  <text x="870" y="74" class="lifeline-s" text-anchor="middle">Client-Side (0 Gas)</text>
+
+  <!-- Dashed vertical lifelines -->
+  <line x1="110" y1="84" x2="110" y2="634" stroke="#9fb3c8" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="300" y1="84" x2="300" y2="634" stroke="#9fb3c8" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="490" y1="84" x2="490" y2="634" stroke="#9fb3c8" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="680" y1="84" x2="680" y2="634" stroke="#9fb3c8" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="870" y1="84" x2="870" y2="634" stroke="#9fb3c8" stroke-width="1.3" stroke-dasharray="5,4"/>
+
+  <!-- ================= PHASE A: BATCH ISSUANCE ================= -->
+  <rect x="24" y="98" width="932" height="148" rx="6" fill="none" stroke="#143056" stroke-width="1.3"/>
+  <rect x="24" y="98" width="290" height="22" rx="4" fill="#143056"/>
+  <text x="34" y="113" class="frame-lbl">A. Cohort Batch Issuance (O(1) On-Chain)</text>
+
+  <!-- Self call on University -->
+  <rect x="208" y="128" width="184" height="26" rx="4" fill="#edf2f8" stroke="#143056" stroke-width="1"/>
+  <text x="300" y="144" class="note" text-anchor="middle">1. Build N salted leaves + Merkle Root R</text>
+
+  <!-- LU -> Registry: registerBatch -->
+  <line x1="300" y1="176" x2="486" y2="176" stroke="#143056" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="395" y="170" class="msg-m" text-anchor="middle">2. registerBatch(R, N, uri) [1 Tx]</text>
+
+  <!-- Registry -> LU: BatchAnchored -->
+  <line x1="490" y1="202" x2="304" y2="202" stroke="#0f737a" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-t)"/>
+  <text x="395" y="196" class="note" text-anchor="middle">3. emit BatchAnchored(batchId, anchoredAt)</text>
+
+  <!-- LU -> Graduate: PDF + JSON -->
+  <line x1="300" y1="230" x2="676" y2="230" stroke="#143056" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="490" y="224" class="msg-t" text-anchor="middle">4. Deliver PDF (Noto Sans) + embedded credential.json (salt + proof)</text>
+
+  <!-- ================= PHASE B: ZERO-GAS VERIFICATION ================= -->
+  <rect x="24" y="260" width="932" height="148" rx="6" fill="none" stroke="#146c43" stroke-width="1.3"/>
+  <rect x="24" y="260" width="330" height="22" rx="4" fill="#146c43"/>
+  <text x="34" y="275" class="frame-lbl">B. Zero-Gas Public Verification (Client-Side Browser)</text>
+
+  <!-- Graduate -> Verifier -->
+  <line x1="680" y1="302" x2="866" y2="302" stroke="#146c43" stroke-width="1.6" marker-end="url(#arr-g)"/>
+  <text x="775" y="296" class="msg-t" text-anchor="middle">5. Upload .pdf or .json</text>
+
+  <!-- Local compute box on Verifier -->
+  <rect x="772" y="314" width="176" height="28" rx="4" fill="#e7f6ee" stroke="#146c43" stroke-width="1"/>
+  <text x="860" y="331" class="note" text-anchor="middle">6. Extract JSON; recompute H_i &amp; R&apos;</text>
+
+  <!-- Verifier -> Registry: eth_call -->
+  <line x1="870" y1="364" x2="494" y2="364" stroke="#0f737a" stroke-width="1.6" marker-end="url(#arr-t)"/>
+  <text x="680" y="358" class="msg-m" text-anchor="middle">7. eth_call verifyCredential(batchId, H_i, proof) [0 gas fee]</text>
+
+  <!-- Registry -> Verifier: VerificationResult -->
+  <line x1="490" y1="392" x2="866" y2="392" stroke="#146c43" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-g)"/>
+  <text x="680" y="386" class="msg-g" text-anchor="middle">8. {Valid, institutionId, active, anchoredAt} → Check issuer.id binding</text>
+
+  <!-- ================= PHASE C: KEY COMPROMISE & SUSPENSION ================= -->
+  <rect x="24" y="422" width="932" height="206" rx="6" fill="none" stroke="#9a5b00" stroke-width="1.3"/>
+  <rect x="24" y="422" width="380" height="22" rx="4" fill="#9a5b00"/>
+  <text x="34" y="437" class="frame-lbl">C. Stolen Key Compromise, Suspension &amp; Historical Preservation</text>
+
+  <!-- AIC -> Registry: suspendInstitution -->
+  <line x1="110" y1="468" x2="486" y2="468" stroke="#0f737a" stroke-width="1.6" marker-end="url(#arr-t)"/>
+  <text x="300" y="462" class="msg-m" text-anchor="middle">9. suspendInstitution(luId) [Country-scoped LV]</text>
+
+  <!-- Stolen Key K1 tries to anchor OR grief-revoke -> Reverted -->
+  <line x1="300" y1="500" x2="486" y2="500" stroke="#b42318" stroke-width="1.6" marker-end="url(#arr-r)"/>
+  <text x="395" y="494" class="msg-r" text-anchor="middle">10. K1: registerBatch / revoke</text>
+
+  <line x1="490" y1="524" x2="304" y2="524" stroke="#b42318" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-r)"/>
+  <text x="395" y="518" class="msg-r" text-anchor="middle">Reverted(InstitutionSuspendedError)</text>
+
+  <!-- Verifier still verifies pre-suspension credential -->
+  <line x1="870" y1="556" x2="494" y2="556" stroke="#146c43" stroke-width="1.6" marker-end="url(#arr-g)"/>
+  <text x="680" y="550" class="msg-g" text-anchor="middle">11. verifyCredential(oldBatchId, H_i, proof)</text>
+
+  <line x1="490" y1="580" x2="866" y2="580" stroke="#146c43" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr-g)"/>
+  <text x="680" y="574" class="msg-g" text-anchor="middle">Valid (institutionCurrentlyActive = false · history preserved)</text>
+
+  <!-- AIC optional recovery: rotateInstitutionKey(luId, K2) or invalidateBatch -->
+  <line x1="110" y1="612" x2="486" y2="612" stroke="#143056" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="300" y="606" class="msg-m" text-anchor="middle">12. Recovery: rotateInstitutionKey(luId, K2) or invalidateBatch(badId)</text>
+</svg>

@@ -1,0 +1,11 @@
+.git
+**/node_modules
+Docs
+Example Docs
+PLAN_README.md
+tmp-demo
+contracts/out
+contracts/cache
+contracts/broadcast
+results
+deployments
