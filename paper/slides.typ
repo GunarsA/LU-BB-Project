@@ -266,22 +266,26 @@
 // SLIDE 4: BUSINESS PROCESS & THEORETICAL LENS
 // =============================================================================
 #slide("Business Process Redesign & Theory Lens", tag: "BPM & Theory")[
-  #block(fill: white, radius: 7pt, stroke: 0.6pt + border, inset: (x: 8pt, y: 6pt), width: 100%, [
-    #align(center)[#image("diagrams/fig1_bpmn_as_is_to_be.svg", height: 69mm)]
-  ])
-  #v(6pt)
   #grid(
-    columns: (1fr, 1fr, 1fr),
+    columns: (1.72fr, 1fr),
     gutter: 6mm,
-    block(fill: white, radius: 6pt, stroke: 0.5pt + border, inset: 8pt, [
-      #text(size: 8.8pt)[*Dumas (2018) & Weske (2019):* High structuring, low current automation → automated browser verification.]
+    align: (center + horizon, horizon),
+    block(fill: white, radius: 7pt, stroke: 0.6pt + border, inset: 5pt, width: 100%, [
+      #image("diagrams/fig1_bpmn_as_is_to_be.svg", width: 100%)
     ]),
-    block(fill: white, radius: 6pt, stroke: 0.5pt + border, inset: 8pt, [
-      #text(size: 8.8pt)[*Venkatraman (1994):* Level 3 Process → Level 4 Network Redesign (governance is the true bottleneck).]
-    ]),
-    block(fill: white, radius: 6pt, stroke: 0.5pt + border, inset: 8pt, [
-      #text(size: 8.8pt)[*Lumineau (2020) & Mik (2017):* Code cannot catch false issuer claims or replace off-chain eID/passport checks.]
-    ]),
+    stack(
+      dir: ttb,
+      spacing: 7pt,
+      card(title: "Dumas (2018) & Weske (2019)", accent: navy)[
+        #text(size: 9.2pt)[High structuring, low current automation → automated zero-gas browser verification.]
+      ],
+      card(title: "Venkatraman (1994)", accent: teal)[
+        #text(size: 9.2pt)[Level 3 Process → Level 4 Network Redesign (institutional governance is the true bottleneck).]
+      ],
+      card(title: "Lumineau (2020) & Mik (2017)", accent: rgb("#9a5b00"))[
+        #text(size: 9.2pt)[Code cannot catch false issuer claims or replace off-chain eID/passport checks.]
+      ],
+    ),
   )
 ]
 
@@ -340,7 +344,7 @@
     card(title: "Part 1 · Issuance & Verification (2 min)", accent: navy)[
       1. *Issuer (`LU`):* Build synthetic Latvian cohort ($N=16$) → anchor Merkle root in *1 tx* (0 PII on-chain).
       2. *PDF Export:* Download Noto Sans diploma PDF with embedded `credential.json`.
-      3. *Browser Verifier:* Drop `.pdf` → *Verified* in ≈2.3 ms (0 tx fee).
+      3. *Browser Verifier:* Drop `.pdf` → *Verified* in ≈0.61 ms (0 tx fee).
       4. *Tamper & Offline:* 1-click *Tamper Award* → *Tampered*; toggle *Node Offline* → *NodeUnavailable*.
     ],
     card(title: "Part 2 · Governance & Stolen Key (2 min)", accent: teal)[
@@ -385,16 +389,40 @@
     kpi("Batch Revoke (k=50)", "26,324 gas", "54.6% cheaper vs 57,990 single"),
     kpi("Verify eth_call", "0 wei fee", "57,595 local EVM gas (depth 10)"),
   )
-  #v(10pt)
-  #block(fill: white, radius: 7pt, stroke: 0.6pt + border, inset: 8pt, width: 100%, [
-    #table(
-      columns: (14%, 14%, 18%, 18%, 18%, 18%),
-      fill: (_, r) => if r == 0 { tint-navy } else if calc.odd(r) { white } else { rgb("#fafcfe") },
-      align: (right, right, right, right, right, right),
-      [*Cohort $N$*], [*Proof Depth*], [*Cold 1st Tx*], [*Warm Median*], [*Cold / Diploma*], [*Warm / Diploma*],
-      ..gas-issuance.map(r => (r.at(0), r.at(1), r.at(2), r.at(3), r.at(6), r.at(7))).flatten(),
-    )
-  ])
+  #v(8pt)
+  #grid(
+    columns: (1.08fr, 1fr),
+    gutter: 7mm,
+    block(fill: white, radius: 7pt, stroke: 0.6pt + border, inset: 8pt, width: 100%, [
+      #table(
+        columns: (18%, 16%, 22%, 22%, 22%),
+        fill: (_, r) => if r == 0 { tint-navy } else if calc.odd(r) { white } else { rgb("#fafcfe") },
+        align: (right, right, right, right, right),
+        [*Cohort $N$*], [*Depth*], [*Cold 1st*], [*Warm Med*], [*Warm / Dip.*],
+        ..gas-issuance.map(r => (r.at(0), r.at(1), r.at(2), r.at(3), r.at(7))).flatten(),
+      )
+    ]),
+    card(title: "Amortized Gas / Diploma (Log Scale · >4,000× Drop)", accent: navy)[
+      #v(2pt)
+      #set text(size: 8.6pt)
+      #grid(
+        columns: (46pt, 1fr, 78pt),
+        row-gutter: 8.5pt,
+        column-gutter: 7pt,
+        align: (right + horizon, left + horizon, left + horizon),
+        ..gas-issuance.map(r => {
+          let n = r.at(0)
+          let g = float(r.at(7))
+          let pct = calc.max(6%, (calc.log(g, base: 10) / calc.log(210000, base: 10)) * 100%)
+          (
+            [*N = #n*],
+            rect(width: pct, height: 11pt, radius: 2.5pt, fill: if n == "1024" or n == "4096" { teal } else { navy }),
+            [#text(fill: slate, weight: if n == "1024" { "bold" } else { "regular" })[#r.at(7) gas]],
+          )
+        }).flatten(),
+      )
+    ],
+  )
 ]
 
 // =============================================================================
@@ -410,22 +438,28 @@
         fill: (_, r) => if r == 0 { tint-navy } else if calc.odd(r) { white } else { rgb("#fafcfe") },
         align: (right, right, right, right, right),
         [*$N$*], [*Raw (B)*], [*JSON (B)*], [*PDF (KB)*], [*vs Base*],
-        ..sizes-data.filter(r => r.at(0) in ("1", "16", "256", "1024", "65536")).map(r => (
-          r.at(0),
-          r.at(2),
-          r.at(3),
-          [#calc.round(float(r.at(4)) / 1024, digits: 1)],
-          [+#(int(r.at(3)) - int(r.at(5))) B],
-        )).flatten(),
+        ..sizes-data.filter(r => r.at(0) in ("1", "16", "256", "1024", "65536")).map(r => {
+          let pdf-kb = str(calc.round(float(r.at(4)) / 1000, digits: 1))
+          let pdf-fmt = if pdf-kb.contains(".") { pdf-kb } else { pdf-kb + ".0" }
+          let delta = int(r.at(3)) - int(r.at(5))
+          let delta-fmt = if delta > 0 { "+" + str(delta) + " B" } else { "−" + str(calc.abs(delta)) + " B" }
+          (
+            r.at(0),
+            r.at(2),
+            r.at(3),
+            pdf-fmt,
+            delta-fmt,
+          )
+        }).flatten(),
       )
       #v(4pt)
-      #text(size: 8.5pt, fill: slate)[Plain `eddsa`: *1,118 B* · `+TSA`: *1,562 B* · W3C 131k-bit Status List: *895 B* sparse.]
+      #text(size: 8.5pt, fill: slate)[Plain `eddsa`: *1,120 B* · `+TSA`: *1,565 B* · W3C 131k-bit Status List: *895 B* sparse.]
     ],
     card(title: "Measured Latency (Local Lower Bound)", accent: teal)[
-      - *Build 1,024-diploma cohort:* *77.3 ms* median.
-      - *Verifier local SHA-256 + root:* *0.067 ms* (67 μs).
-      - *Full anchored verify (`eth_call`):* *2.29 ms* (local Anvil).
-      - *Baseline verify (in-memory):* *5.20 ms* (*7.97 ms* w/ TSA).
+      - *Build 1,024-diploma cohort:* *32.4 ms* median.
+      - *Verifier local SHA-256 + root:* *0.035 ms* (35 μs).
+      - *Full anchored verify (`eth_call`):* *0.61 ms* (local Anvil).
+      - *Baseline verify (in-memory):* *2.51 ms* (*3.54 ms* w/ TSA).
       #v(6pt)
       #block(fill: tint-green, radius: 5pt, inset: 8pt, width: 100%, [
         #text(size: 9.2pt, weight: "semibold", fill: navy)[≈$10^6times$ faster than multi-month manual AIC checks.]

@@ -1,22 +1,22 @@
 networkScenario,assumptionDate,ethPriceEur,gasPriceGweiLow,gasPriceGweiMid,gasPriceGweiHigh,operation,batchSize,gasUsed,costEurLow,costEurMid,costEurHigh,costPerCredentialEurMid,notes
-Ethereum L1 Mainnet,2026-12-06,3000,1,10,40,registerBatch (warm median),1,202273,0.606819,6.06819,24.27276,6.06819,"Public L1 gas volatility (1–40 gwei sensitivity range at EUR 3,000/ETH)"
-Ethereum L1 Mainnet,2026-12-06,3000,1,10,40,registerBatch (warm median),16,202261,0.606783,6.06783,24.27132,0.379239,"Public L1 gas volatility (1–40 gwei sensitivity range at EUR 3,000/ETH)"
-Ethereum L1 Mainnet,2026-12-06,3000,1,10,40,registerBatch (warm median),64,202285,0.606855,6.06855,24.2742,0.094821,"Public L1 gas volatility (1–40 gwei sensitivity range at EUR 3,000/ETH)"
-Ethereum L1 Mainnet,2026-12-06,3000,1,10,40,registerBatch (warm median),256,202285,0.606855,6.06855,24.2742,0.023705,"Public L1 gas volatility (1–40 gwei sensitivity range at EUR 3,000/ETH)"
-Ethereum L1 Mainnet,2026-12-06,3000,1,10,40,registerBatch (warm median),1024,202309,0.606927,6.06927,24.27708,0.005927,"Public L1 gas volatility (1–40 gwei sensitivity range at EUR 3,000/ETH)"
-Ethereum L1 Mainnet,2026-12-06,3000,1,10,40,registerBatch (warm median),4096,202309,0.606927,6.06927,24.27708,0.001482,"Public L1 gas volatility (1–40 gwei sensitivity range at EUR 3,000/ETH)"
-Ethereum L1 Mainnet,2026-12-06,3000,1,10,40,revokeCredential (single),1,57990,0.17397,1.7397,6.9588,1.7397,"Public L1 gas volatility (1–40 gwei sensitivity range at EUR 3,000/ETH)"
-EVM L2 Rollup (e.g. Base / Arbitrum),2026-12-06,3000,0.005,0.05,0.25,registerBatch (warm median),1,202273,0.003034,0.030341,0.151705,0.030341,Effective L2 execution + L1 blob posting equivalent range (post-EIP-4844)
-EVM L2 Rollup (e.g. Base / Arbitrum),2026-12-06,3000,0.005,0.05,0.25,registerBatch (warm median),16,202261,0.003034,0.030339,0.151696,0.001896,Effective L2 execution + L1 blob posting equivalent range (post-EIP-4844)
-EVM L2 Rollup (e.g. Base / Arbitrum),2026-12-06,3000,0.005,0.05,0.25,registerBatch (warm median),64,202285,0.003034,0.030343,0.151714,0.000474,Effective L2 execution + L1 blob posting equivalent range (post-EIP-4844)
-EVM L2 Rollup (e.g. Base / Arbitrum),2026-12-06,3000,0.005,0.05,0.25,registerBatch (warm median),256,202285,0.003034,0.030343,0.151714,0.000119,Effective L2 execution + L1 blob posting equivalent range (post-EIP-4844)
-EVM L2 Rollup (e.g. Base / Arbitrum),2026-12-06,3000,0.005,0.05,0.25,registerBatch (warm median),1024,202309,0.003035,0.030346,0.151732,0.00003,Effective L2 execution + L1 blob posting equivalent range (post-EIP-4844)
-EVM L2 Rollup (e.g. Base / Arbitrum),2026-12-06,3000,0.005,0.05,0.25,registerBatch (warm median),4096,202309,0.003035,0.030346,0.151732,0.000007,Effective L2 execution + L1 blob posting equivalent range (post-EIP-4844)
-EVM L2 Rollup (e.g. Base / Arbitrum),2026-12-06,3000,0.005,0.05,0.25,revokeCredential (single),1,57990,0.00087,0.008699,0.043493,0.008699,Effective L2 execution + L1 blob posting equivalent range (post-EIP-4844)
-Permissioned Consortium EVM (e.g. EBSI / Besu),2026-12-06,3000,0,0,0,registerBatch (warm median),1,202273,0,0,0,0,Zero per-tx fee; cost shifts to shared validator hosting & governance OpEx
-Permissioned Consortium EVM (e.g. EBSI / Besu),2026-12-06,3000,0,0,0,registerBatch (warm median),16,202261,0,0,0,0,Zero per-tx fee; cost shifts to shared validator hosting & governance OpEx
-Permissioned Consortium EVM (e.g. EBSI / Besu),2026-12-06,3000,0,0,0,registerBatch (warm median),64,202285,0,0,0,0,Zero per-tx fee; cost shifts to shared validator hosting & governance OpEx
-Permissioned Consortium EVM (e.g. EBSI / Besu),2026-12-06,3000,0,0,0,registerBatch (warm median),256,202285,0,0,0,0,Zero per-tx fee; cost shifts to shared validator hosting & governance OpEx
-Permissioned Consortium EVM (e.g. EBSI / Besu),2026-12-06,3000,0,0,0,registerBatch (warm median),1024,202309,0,0,0,0,Zero per-tx fee; cost shifts to shared validator hosting & governance OpEx
-Permissioned Consortium EVM (e.g. EBSI / Besu),2026-12-06,3000,0,0,0,registerBatch (warm median),4096,202309,0,0,0,0,Zero per-tx fee; cost shifts to shared validator hosting & governance OpEx
-Permissioned Consortium EVM (e.g. EBSI / Besu),2026-12-06,3000,0,0,0,revokeCredential (single),1,57990,0,0,0,0,Zero per-tx fee; cost shifts to shared validator hosting & governance OpEx
+Ethereum L1 Mainnet,2026-12-12,3000,1,10,40,registerBatch (warm median),1,202273,0.606819,6.06819,24.27276,6.06819,"Public L1 gas volatility (1–40 gwei sensitivity range at EUR 3,000/ETH)"
+Ethereum L1 Mainnet,2026-12-12,3000,1,10,40,registerBatch (warm median),16,202261,0.606783,6.06783,24.27132,0.379239,"Public L1 gas volatility (1–40 gwei sensitivity range at EUR 3,000/ETH)"
+Ethereum L1 Mainnet,2026-12-12,3000,1,10,40,registerBatch (warm median),64,202285,0.606855,6.06855,24.2742,0.094821,"Public L1 gas volatility (1–40 gwei sensitivity range at EUR 3,000/ETH)"
+Ethereum L1 Mainnet,2026-12-12,3000,1,10,40,registerBatch (warm median),256,202285,0.606855,6.06855,24.2742,0.023705,"Public L1 gas volatility (1–40 gwei sensitivity range at EUR 3,000/ETH)"
+Ethereum L1 Mainnet,2026-12-12,3000,1,10,40,registerBatch (warm median),1024,202309,0.606927,6.06927,24.27708,0.005927,"Public L1 gas volatility (1–40 gwei sensitivity range at EUR 3,000/ETH)"
+Ethereum L1 Mainnet,2026-12-12,3000,1,10,40,registerBatch (warm median),4096,202309,0.606927,6.06927,24.27708,0.001482,"Public L1 gas volatility (1–40 gwei sensitivity range at EUR 3,000/ETH)"
+Ethereum L1 Mainnet,2026-12-12,3000,1,10,40,revokeCredential (single),1,57990,0.17397,1.7397,6.9588,1.7397,"Public L1 gas volatility (1–40 gwei sensitivity range at EUR 3,000/ETH)"
+EVM L2 Rollup (e.g. Base / Arbitrum),2026-12-12,3000,0.005,0.05,0.25,registerBatch (warm median),1,202273,0.003034,0.030341,0.151705,0.030341,Effective L2 execution + L1 blob posting equivalent range (post-EIP-4844)
+EVM L2 Rollup (e.g. Base / Arbitrum),2026-12-12,3000,0.005,0.05,0.25,registerBatch (warm median),16,202261,0.003034,0.030339,0.151696,0.001896,Effective L2 execution + L1 blob posting equivalent range (post-EIP-4844)
+EVM L2 Rollup (e.g. Base / Arbitrum),2026-12-12,3000,0.005,0.05,0.25,registerBatch (warm median),64,202285,0.003034,0.030343,0.151714,0.000474,Effective L2 execution + L1 blob posting equivalent range (post-EIP-4844)
+EVM L2 Rollup (e.g. Base / Arbitrum),2026-12-12,3000,0.005,0.05,0.25,registerBatch (warm median),256,202285,0.003034,0.030343,0.151714,0.000119,Effective L2 execution + L1 blob posting equivalent range (post-EIP-4844)
+EVM L2 Rollup (e.g. Base / Arbitrum),2026-12-12,3000,0.005,0.05,0.25,registerBatch (warm median),1024,202309,0.003035,0.030346,0.151732,0.00003,Effective L2 execution + L1 blob posting equivalent range (post-EIP-4844)
+EVM L2 Rollup (e.g. Base / Arbitrum),2026-12-12,3000,0.005,0.05,0.25,registerBatch (warm median),4096,202309,0.003035,0.030346,0.151732,0.000007,Effective L2 execution + L1 blob posting equivalent range (post-EIP-4844)
+EVM L2 Rollup (e.g. Base / Arbitrum),2026-12-12,3000,0.005,0.05,0.25,revokeCredential (single),1,57990,0.00087,0.008699,0.043493,0.008699,Effective L2 execution + L1 blob posting equivalent range (post-EIP-4844)
+Permissioned Consortium EVM (e.g. EBSI / Besu),2026-12-12,3000,0,0,0,registerBatch (warm median),1,202273,0,0,0,0,Zero per-tx fee; cost shifts to shared validator hosting & governance OpEx
+Permissioned Consortium EVM (e.g. EBSI / Besu),2026-12-12,3000,0,0,0,registerBatch (warm median),16,202261,0,0,0,0,Zero per-tx fee; cost shifts to shared validator hosting & governance OpEx
+Permissioned Consortium EVM (e.g. EBSI / Besu),2026-12-12,3000,0,0,0,registerBatch (warm median),64,202285,0,0,0,0,Zero per-tx fee; cost shifts to shared validator hosting & governance OpEx
+Permissioned Consortium EVM (e.g. EBSI / Besu),2026-12-12,3000,0,0,0,registerBatch (warm median),256,202285,0,0,0,0,Zero per-tx fee; cost shifts to shared validator hosting & governance OpEx
+Permissioned Consortium EVM (e.g. EBSI / Besu),2026-12-12,3000,0,0,0,registerBatch (warm median),1024,202309,0,0,0,0,Zero per-tx fee; cost shifts to shared validator hosting & governance OpEx
+Permissioned Consortium EVM (e.g. EBSI / Besu),2026-12-12,3000,0,0,0,registerBatch (warm median),4096,202309,0,0,0,0,Zero per-tx fee; cost shifts to shared validator hosting & governance OpEx
+Permissioned Consortium EVM (e.g. EBSI / Besu),2026-12-12,3000,0,0,0,revokeCredential (single),1,57990,0,0,0,0,Zero per-tx fee; cost shifts to shared validator hosting & governance OpEx

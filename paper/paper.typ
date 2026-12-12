@@ -201,7 +201,7 @@
     #v(5pt)
     #set text(size: 9.2pt)
     #set par(leading: 0.72em)
-    Cross-border academic credential recognition remains slow, manual, and vulnerable to falsification: in Latvia, foreign diploma recognition through the Academic Information Centre (AIC) carries a statutory fee of EUR 54.60 and takes one to four months, with documented cases extending to eight months. While European initiatives such as Europass Digital Credentials for Learning (EDC) and the European Blockchain Services Infrastructure (EBSI) already provide digitally sealed diplomas and shared issuer trust registries, they do not centre on cohort-level Merkle anchoring. Rather than proposing a competing infrastructure, this paper conducts an empirical and theoretical evaluation of one specific architectural choice: *domain-separated, salted SHA-256 batch Merkle anchoring with scoped on-chain revocation*, compared head-to-head against a non-blockchain W3C `eddsa-jcs-2022` sealed-credential baseline using W3C Bitstring Status Lists—both without and with a Trusted Timestamp Authority (TSA). Grounding the analysis in business process management, IT-enabled transformation, smart-contract limits, and regulatory configurations of IT (GDPR/EDPB Guidelines 02/2025, EU Data Act Article 36, and eIDAS 2), we implement a zero-backend Ethereum Virtual Machine (EVM) prototype with hierarchical country-scoped governance and a reproducible Docker benchmark suite. Measurements show that batch anchoring incurs constant warm gas of 202,261–202,309 per graduating cohort (197.57 gas per diploma at $N = 1,024$), produces 1,691-byte self-contained JSON packages (20.5 KB PDFs with embedded JSON and full Latvian diacritics), and verifies in 2.29 ms over local read-only `eth_call` with zero transaction fees. Across 11 executable security and operational scenarios, batch anchoring preserves pre-compromise diplomas when an issuer key is stolen—where plain signatures fail—and decouples revocation checks from university server uptime. However, adding a centralized TSA to sealed credentials closes the key-compromise gap without ledger governance overhead, indicating that batch anchoring is best deployed as a complementary integrity layer on existing consortium networks (such as EBSI) rather than as a standalone replacement for qualified electronic seals.
+    Cross-border academic credential recognition remains slow, manual, and vulnerable to falsification: in Latvia, foreign diploma recognition through the Academic Information Centre (AIC) carries a statutory fee of EUR 54.60 and takes one to four months, with documented cases extending to eight months. While European initiatives such as Europass Digital Credentials for Learning (EDC) and the European Blockchain Services Infrastructure (EBSI) already provide digitally sealed diplomas and shared issuer trust registries, they do not centre on cohort-level Merkle anchoring. Rather than proposing a competing infrastructure, this paper conducts an empirical and theoretical evaluation of one specific architectural choice: *domain-separated, salted SHA-256 batch Merkle anchoring with scoped on-chain revocation*, compared head-to-head against a non-blockchain W3C `eddsa-jcs-2022` sealed-credential baseline using W3C Bitstring Status Lists—both without and with a Trusted Timestamp Authority (TSA). Grounding the analysis in business process management, IT-enabled transformation, smart-contract limits, and regulatory configurations of IT (GDPR/EDPB Guidelines 02/2025, EU Data Act Article 36, and eIDAS 2), we implement a zero-backend Ethereum Virtual Machine (EVM) prototype with hierarchical country-scoped governance and a reproducible Docker benchmark suite. Measurements show that batch anchoring incurs constant warm gas of 202,261–202,309 per graduating cohort (197.57 gas per diploma at $N = 1,024$), produces 1,692-byte self-contained JSON packages (20.6 KB PDFs with embedded JSON and full Latvian diacritics), and verifies in 0.61 ms over local read-only `eth_call` with zero transaction fees. Across 11 executable security and operational scenarios, batch anchoring preserves pre-compromise diplomas when an issuer key is stolen—where plain signatures fail—and decouples revocation checks from university server uptime. However, adding a centralized TSA to sealed credentials closes the key-compromise gap without ledger governance overhead, indicating that batch anchoring is best deployed as a complementary integrity layer on existing consortium networks (such as EBSI) rather than as a standalone replacement for qualified electronic seals.
     #v(5pt)
     *Keywords:* academic credentials, Merkle batch anchoring, smart contracts, W3C Verifiable Credentials, business process management, GDPR, eIDAS 2, EBSI.
   ],
@@ -384,7 +384,7 @@ Responding to mid-term questions on issuer governance, we implemented a three-ti
 
 = Experimental Results and Trade-Off Evaluation
 
-All measurements below were collected inside our reproducible Docker benchmark container (`docker compose run --rm bench`) against a fresh Foundry Anvil node (`Solc 0.8.24`, Cancun EVM, optimizer 200 runs, Node `v22.23.5`, Intel Core i5-1335U). Every benchmark group executes inside isolated `evm_snapshot` / `evm_revert` transactions to prevent state leakage. All tables are rendered directly from the committed CSV artifacts in `results/benchmarks/`.
+All measurements below were collected inside our reproducible Docker benchmark container (`docker compose run --rm bench`) against a fresh Foundry Anvil node (`Solc 0.8.24`, Cancun EVM, optimizer 200 runs, Node `v22.24.0`, Linux `arm64`, 12-core container). Every benchmark group executes inside isolated `evm_snapshot` / `evm_revert` transactions to prevent state leakage. All tables are rendered directly from the committed CSV artifacts in `results/benchmarks/`.
 
 == Functional Correctness and 11-Scenario Security Matrix (G6)
 
@@ -485,7 +485,7 @@ Governance and revocation operations remain similarly lightweight (@tbl-gas-ops)
 
 == Measured Artifact Sizes and Latency (G4–G5)
 
-Our mid-term presentation (Slide 8) reported theoretical raw-hash estimates only. @tbl-sizes replaces those estimates with measured serialized byte footprints up to $N = 65,536$. At $N = 1,024$, the complete self-contained anchored JSON package measures *1,691 bytes* (320 raw proof bytes plus W3C VC metadata and hex encoding), compared to *1,118 bytes* for the plain `eddsa-jcs-2022` baseline and *1,562 bytes* for `eddsa-jcs-2022 + TSA`. Rendering a full diploma PDF with embedded `credential.json` and subsetted Noto Sans Latvian fonts yields a compact *20.0–20.7 KB* file. Meanwhile, the baseline's signed 131,072-entry W3C Bitstring Status List compresses via gzip to *895 bytes* (sparse) and *936 bytes* (5% revoked).
+Our mid-term presentation (Slide 8) reported theoretical raw-hash estimates only. @tbl-sizes replaces those estimates with measured serialized byte footprints up to $N = 65,536$. At $N = 1,024$, the complete self-contained anchored JSON package measures *1,692 bytes* (320 raw proof bytes plus W3C VC metadata and hex encoding), compared to *1,120 bytes* for the plain `eddsa-jcs-2022` baseline and *1,565 bytes* for `eddsa-jcs-2022 + TSA`. Rendering a full diploma PDF with embedded `credential.json` and subsetted Noto Sans Latvian fonts yields a compact *20.1–20.8 KB* file (*20.6 KB* at $N = 1,024$). Meanwhile, the baseline's signed 131,072-entry W3C Bitstring Status List compresses via gzip to *895 bytes* (sparse) and *935 bytes* (5% revoked).
 
 #figure(
   table(
@@ -500,7 +500,7 @@ Our mid-term presentation (Slide 8) reported theoretical raw-hash estimates only
   caption: [Measured artifact sizes across $N = 1..65,536$ (`results/benchmarks/sizes.csv`), replacing earlier calculated estimates.],
 ) <tbl-sizes>
 
-Latency benchmarks (`tinybench`, ≥200 samples for verifier paths, @tbl-latency) show that off-chain cohort generation is fast even in JavaScript: building a 1,024-diploma salted Merkle tree takes *77.3 ms* median (*354 ms* for 4,096 diplomas). Client-side verification recomputes the salted leaf and Merkle root in *0.067 ms* (67 microseconds) at $N = 1,024$, with full end-to-end verification completing in *2.29 ms* median against local Anvil. Because local Anvil omits wide-area network latency, 2.29 ms represents a *lower bound*; similarly, the baseline's 5.20 ms (7.97 ms with TSA) reflects pure in-memory Ed25519 + gzip decoding excluding HTTPS status-list fetches. In both architectures, real-world response times are dominated by a single network round trip (tens to low hundreds of milliseconds)—an improvement of roughly *six orders of magnitude* over multi-week manual verification.
+Latency benchmarks (`tinybench`, ≥200 samples for verifier paths, @tbl-latency) show that off-chain cohort generation is fast even in JavaScript: building a 1,024-diploma salted Merkle tree takes *32.4 ms* median (*145.3 ms* for 4,096 diplomas). Client-side verification recomputes the salted leaf and Merkle root in *0.035 ms* (35 microseconds) at $N = 1,024$, with full end-to-end verification completing in *0.61 ms* median against local Anvil. Because local Anvil omits wide-area network latency, 0.61 ms represents a *lower bound*; similarly, the baseline's 2.51 ms (3.54 ms with TSA) reflects pure in-memory Ed25519 + gzip decoding excluding HTTPS status-list fetches. In both architectures, real-world response times are dominated by a single network round trip (tens to low hundreds of milliseconds)—an improvement of roughly *six orders of magnitude* over multi-week manual verification.
 
 #figure(
   table(
@@ -555,7 +555,7 @@ Returning honestly to our central evaluation question: *is batch Merkle anchorin
   "Empirical Verdict: Complement Rather Than Standalone Replacement",
   [
     - *Where batch anchoring adds genuine value:* It provides fixed $O(1)$ cohort anchoring (≈198 gas/diploma at $N=1,024$), preserves historical alumni credentials cleanly across issuer key compromise without relying on a centralized timestamp vendor, and decouples revocation availability from individual university web servers (`S07`, `S10`).
-    - *Where sealed credentials + TSA suffice:* Adding a qualified timestamp authority (`eddsa-jcs-2022 + TSA`) achieves equivalent key-compromise resilience at virtually identical file size (1,562 B vs. 1,691 B) while preserving Europass EDC's statutory eIDAS legal status and avoiding consortium blockchain governance overhead.
+    - *Where sealed credentials + TSA suffice:* Adding a qualified timestamp authority (`eddsa-jcs-2022 + TSA`) achieves equivalent key-compromise resilience at virtually identical file size (1,565 B vs. 1,692 B) while preserving Europass EDC's statutory eIDAS legal status and avoiding consortium blockchain governance overhead.
     - *Recommended production path:* Universities should *not* launch a standalone parallel blockchain. Instead, batch Merkle anchoring is best used as an optional *complementary timestamping and revocation layer on top of existing shared infrastructure* (specifically EBSI's Trusted Issuers Registry and EUDI-compatible W3C VCs), paired with qualified electronic seals where statutory legal equivalence is required.
   ],
   fill-color: tint-navy,
@@ -658,7 +658,7 @@ A graduate receives a human-readable Latvian-diacritic diploma PDF embedding the
   },
   "validFrom": "2026-06-20T00:00:00Z",
   "credentialSubject": {
-    "name": "Renāte Kārkliņš",
+    "name": "Renāte Kārkliņa",
     "achievement": {
       "award": "Master of Science in Computer Science",
       "programme": "Computer Science",
@@ -687,17 +687,17 @@ The browser prototype (`apps/web`, accessible at `http://localhost:5173` after `
 
 #figure(
   box(stroke: 0.7pt + border, radius: 4pt, clip: true, image("screenshots/ui_issuer_anchored.png", width: 96%)),
-  caption: [University Issuer Portal after anchoring Batch \#1 ($N = 16$ synthetic Latvian credentials) in one transaction (219,349 gas) as University of Latvia, displaying off-chain graduate packages ready for JSON/PDF export or verification.],
+  caption: [University Issuer Portal after anchoring Batch \#1 ($N = 16$ synthetic Latvian credentials) in one transaction (219,337 gas) as University of Latvia, displaying off-chain graduate packages ready for JSON/PDF export or verification.],
 ) <fig-ui-issuer>
 
 #figure(
   box(stroke: 0.7pt + border, radius: 4pt, clip: true, image("screenshots/ui_verifier_verified.png", width: 96%)),
-  caption: [Public Browser Credential Verifier confirming Graduate \#1 (*Renāte Kārkliņš*) with zero transaction fees, passing all four verification steps while excluding personal identity codes by design (GDPR).],
+  caption: [Public Browser Credential Verifier confirming Graduate \#1 (*Līga Bērziņa*) with zero transaction fees, passing all four verification steps while excluding personal identity codes by design (GDPR).],
 ) <fig-ui-verified>
 
 #figure(
   box(stroke: 0.7pt + border, radius: 4pt, clip: true, image("screenshots/ui_verifier_tampered.png", width: 96%)),
-  caption: [Instant client-side tamper detection after altering the award field in memory: Step 2 (*Local SHA-256 + Merkle Root*) fails in 2.5 ms before any unnecessary on-chain trust assumption.],
+  caption: [Instant client-side tamper detection after altering the award field in memory: Step 2 (*Local SHA-256 + Merkle Root*) fails in 3 ms before any unnecessary on-chain trust assumption.],
 ) <fig-ui-tampered>
 
 #figure(

@@ -91,7 +91,7 @@
   <text x="624" y="116" class="mono">salt:  0x&lt;32 random bytes&gt;</text>
   <text x="624" y="132" class="mono">proof: [ H_1, H_2 ]  (64 raw bytes)</text>
   <text x="624" y="149" class="node-s">• Sorted-pair hashing removes left/right direction bits.</text>
-  <text x="624" y="164" class="node-s">• For N = 1,024: 10 hashes = 320 B raw (1,691 B JSON).</text>
+  <text x="624" y="164" class="node-s">• For N = 1,024: 10 hashes = 320 B raw (1,692 B JSON).</text>
   <text x="624" y="178" class="node-s">• Other graduates&apos; data is never exposed or needed.</text>
 
   <!-- Verification steps -->

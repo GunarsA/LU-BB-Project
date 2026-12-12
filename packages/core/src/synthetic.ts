@@ -58,8 +58,9 @@ export function generateSyntheticCohort(options: SyntheticCohortOptions): Creden
 
   const results: CredentialPayload[] = [];
   for (let i = 0; i < options.size; i++) {
-    const first = faker.person.firstName();
-    const last = faker.person.lastName();
+    const sex = faker.person.sexType();
+    const first = faker.person.firstName(sex);
+    const last = faker.person.lastName(sex);
     const achievement = PROGRAMMES[i % PROGRAMMES.length]!;
     results.push(
       createCredential({

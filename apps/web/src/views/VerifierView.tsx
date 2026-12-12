@@ -270,7 +270,9 @@ export function VerifierView() {
                   </span>
                 )}
                 {verifyMs !== null && (
-                  <span className="badge badge-navy">Verified in {verifyMs} ms · 0 gas fee</span>
+                  <span className="badge badge-navy">
+                    {outcome.valid ? "Verified" : "Checked"} in {verifyMs} ms · 0 gas fee
+                  </span>
                 )}
               </div>
               <div style={{ fontSize: "0.84rem", color: "var(--muted)" }}>{sourceLabel}</div>

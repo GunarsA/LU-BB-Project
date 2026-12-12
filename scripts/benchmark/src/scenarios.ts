@@ -527,7 +527,17 @@ export async function runScenarioMatrix(params: {
 
     // S10: Issuer revocation / status server offline
     {
-      // Reset trustedList key to uncompromised to isolate status-server availability
+      // Reinstate LU on-chain and reset trustedList key to isolate status-server availability
+      const reinstateHash = await aicWallet.writeContract({
+        address: registry,
+        abi: credentialRegistryAbi,
+        functionName: "reinstateInstitution",
+        args: [BigInt(manifest.universityOfLatviaId)],
+        account: aicAccount,
+        chain: aicWallet.chain,
+      });
+      await publicClient.waitForTransactionReceipt({ hash: reinstateHash });
+
       const cleanList = new TrustedIssuerList();
       cleanList.register({
         issuerId: luIssuerId,
@@ -553,6 +563,7 @@ export async function runScenarioMatrix(params: {
         nowMs: checkNowMs,
       });
       assertEqual(a.code, "Verified", "S10 anchored");
+      assertEqual(a.institutionCurrentlyActive, true, "S10 anchored active issuer");
       assertEqual(b.code, "StatusServerOffline", "S10 baseline");
       assertEqual(t.code, "StatusServerOffline", "S10 tsa");
       statusService.online = true;
@@ -560,7 +571,7 @@ export async function runScenarioMatrix(params: {
       rows.push({
         scenarioId: "S10",
         scenario: "University status / revocation server offline",
-        anchoredResult: "Verified(IssuerSuspendedFlag)",
+        anchoredResult: a.code,
         anchoredValid: a.valid,
         baselineResult: b.code,
         baselineValid: b.valid,

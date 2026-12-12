@@ -68,8 +68,8 @@ docker compose run --rm bench        # Regenerates all 9 CSV/JSON files in resul
 | :--- | :---: | :---: | :---: |
 | **Issuance Gas (`N = 1,024`)** | `202,309` gas/batch (`197.6` gas/diploma) | `0` (off-chain) | `0` (off-chain) |
 | **Single / Batch Revocation** | `57,990` gas (`26,324` gas/item at `k=50`) | Bit flip + re-sign list | Bit flip + re-sign list |
-| **JSON Package Size (`N = 1,024`)** | `1,691 B` (`320 B` raw proof; `20.5 KB` PDF) | `1,118 B` (+ `895 B` status list) | `1,562 B` (+ `895 B` status list) |
-| **Verify Latency (local lower bound)** | `0.067 ms` local / `2.29 ms` (`eth_call`) | `5.20 ms` (in-memory) | `7.97 ms` (in-memory) |
+| **JSON Package Size (`N = 1,024`)** | `1,692 B` (`320 B` raw proof; `20.6 KB` PDF) | `1,120 B` (+ `895 B` status list) | `1,565 B` (+ `895 B` status list) |
+| **Verify Latency (local lower bound)** | `0.035 ms` local / `0.61 ms` (`eth_call`) | `2.51 ms` (in-memory) | `3.54 ms` (in-memory) |
 | **Survives Issuer Key Compromise (`S07`)** | Yes (pre-suspension flag) | No (`KeyCompromised`) | Yes (TSA timestamp) |
 | **Survives Uni Server Outage (`S10`)** | Yes (shared ledger) | No (`StatusServerOffline`) | No (`StatusServerOffline`) |
 
