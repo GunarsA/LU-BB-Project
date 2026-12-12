@@ -1,5 +1,5 @@
 // =============================================================================
-// DatZM029 Blockchain for Business — Course Paper
+// DatZM029 Blockchain for Business - Course Paper
 // Compile from repository root:
 //   typst compile --root . --font-path packages/core/assets/fonts paper/paper.typ paper/build/paper.pdf
 // =============================================================================
@@ -201,7 +201,7 @@
     #v(5pt)
     #set text(size: 9.2pt)
     #set par(leading: 0.72em)
-    Cross-border academic credential recognition remains slow, manual, and vulnerable to falsification: in Latvia, foreign diploma recognition through the Academic Information Centre (AIC) carries a statutory fee of EUR 54.60 and takes one to four months, with documented cases extending to eight months. While European initiatives such as Europass Digital Credentials for Learning (EDC) and the European Blockchain Services Infrastructure (EBSI) already provide digitally sealed diplomas and shared issuer trust registries, they do not centre on cohort-level Merkle anchoring. Rather than proposing a competing infrastructure, this paper conducts an empirical and theoretical evaluation of one specific architectural choice: *domain-separated, salted SHA-256 batch Merkle anchoring with scoped on-chain revocation*, compared head-to-head against a non-blockchain W3C `eddsa-jcs-2022` sealed-credential baseline using W3C Bitstring Status Lists—both without and with a Trusted Timestamp Authority (TSA). Grounding the analysis in business process management, IT-enabled transformation, smart-contract limits, and regulatory configurations of IT (GDPR/EDPB Guidelines 02/2025, EU Data Act Article 36, and eIDAS 2), we implement a zero-backend Ethereum Virtual Machine (EVM) prototype with hierarchical country-scoped governance and a reproducible Docker benchmark suite. Measurements show that batch anchoring incurs constant warm gas of 202,261–202,309 per graduating cohort (197.57 gas per diploma at $N = 1,024$), produces 1,692-byte self-contained JSON packages (20.6 KB PDFs with embedded JSON and full Latvian diacritics), and verifies in 0.61 ms over local read-only `eth_call` with zero transaction fees. Across 11 executable security and operational scenarios, batch anchoring preserves pre-compromise diplomas when an issuer key is stolen—where plain signatures fail—and decouples revocation checks from university server uptime. However, adding a centralized TSA to sealed credentials closes the key-compromise gap without ledger governance overhead, indicating that batch anchoring is best deployed as a complementary integrity layer on existing consortium networks (such as EBSI) rather than as a standalone replacement for qualified electronic seals.
+    Cross-border academic credential recognition remains slow, manual, and vulnerable to falsification: in Latvia, foreign diploma recognition through the Academic Information Centre (AIC) carries a statutory fee of EUR 54.60 and takes one to four months, with documented cases extending to eight months. While European initiatives such as Europass Digital Credentials for Learning (EDC) and the European Blockchain Services Infrastructure (EBSI) already provide digitally sealed diplomas and shared issuer trust registries, they do not centre on cohort-level Merkle anchoring. Rather than proposing a competing infrastructure, this paper conducts an empirical and theoretical evaluation of one specific architectural choice: *domain-separated, salted SHA-256 batch Merkle anchoring with scoped on-chain revocation*, compared head-to-head against a non-blockchain W3C `eddsa-jcs-2022` sealed-credential baseline using W3C Bitstring Status Lists - both without and with a Trusted Timestamp Authority (TSA). Grounding the analysis in business process management, IT-enabled transformation, smart-contract limits, and regulatory configurations of IT (GDPR/EDPB Guidelines 02/2025, EU Data Act Article 36, and eIDAS 2), we implement a zero-backend Ethereum Virtual Machine (EVM) prototype with hierarchical country-scoped governance and a reproducible Docker benchmark suite. Measurements show that batch anchoring incurs constant warm gas of 202,261–202,309 per graduating cohort (197.57 gas per diploma at $N = 1,024$), produces 1,692-byte self-contained JSON packages (20.6 KB PDFs with embedded JSON and full Latvian diacritics), and verifies in 0.61 ms over local read-only `eth_call` with zero transaction fees. Across 11 executable security and operational scenarios, batch anchoring preserves pre-compromise diplomas when an issuer key is stolen - where plain signatures fail - and decouples revocation checks from university server uptime. However, adding a centralized TSA to sealed credentials closes the key-compromise gap without ledger governance overhead, indicating that batch anchoring is best deployed as a complementary integrity layer on existing consortium networks (such as EBSI) rather than as a standalone replacement for qualified electronic seals.
     #v(5pt)
     *Keywords:* academic credentials, Merkle batch anchoring, smart contracts, W3C Verifiable Credentials, business process management, GDPR, eIDAS 2, EBSI.
   ],
@@ -215,9 +215,9 @@
 
 == European Policy Context First
 
-Digital transformation of educational credentials in Europe is no longer a greenfield problem. Under the European Union's *Digital Decade 2030* targets and the *Digital Education Action Plan*, cross-border portability of learning credentials is an explicit public-service priority. Two production and near-production initiatives already shape this landscape. First, *Europass Digital Credentials for Learning (EDC)* enables educational institutions to issue structured digital diplomas sealed with qualified electronic seals under the eIDAS framework, granting legal presumption of authenticity across EU Member States without using a blockchain @europass2025. Second, the *European Blockchain Services Infrastructure (EBSI)*—now transitioning toward the EUROPEUM European Digital Infrastructure Consortium (EUROPEUM-EDIC)—has piloted cross-border university diploma verification since 2021 using W3C Verifiable Credentials @w3cvc2 and on-chain Trusted Issuers Registries @ebsi2025. In parallel, *Regulation (EU) 2024/1183 (eIDAS 2)* establishes the European Digital Identity (EUDI) Wallet @eu2024eidas2, and in July 2026 Japan's Digital Agency reported a successful EU–Japan interoperability pilot issuing, holding, and verifying educational credentials across borders using wallets, verifiable credentials, and electronic seals @digitalagencyjp2026.
+Digital transformation of educational credentials in Europe is no longer a greenfield problem. Under the European Union's *Digital Decade 2030* targets and the *Digital Education Action Plan*, cross-border portability of learning credentials is an explicit public-service priority. Two production and near-production initiatives already shape this landscape. First, *Europass Digital Credentials for Learning (EDC)* enables educational institutions to issue structured digital diplomas sealed with qualified electronic seals under the eIDAS framework, granting legal presumption of authenticity across EU Member States without using a blockchain @europass2025. Second, the *European Blockchain Services Infrastructure (EBSI)* - now transitioning toward the EUROPEUM European Digital Infrastructure Consortium (EUROPEUM-EDIC) - has piloted cross-border university diploma verification since 2021 using W3C Verifiable Credentials @w3cvc2 and on-chain Trusted Issuers Registries @ebsi2025. In parallel, *Regulation (EU) 2024/1183 (eIDAS 2)* establishes the European Digital Identity (EUDI) Wallet @eu2024eidas2, and in July 2026 Japan's Digital Agency reported a successful EU–Japan interoperability pilot issuing, holding, and verifying educational credentials across borders using wallets, verifiable credentials, and electronic seals @digitalagencyjp2026.
 
-Recognizing these mature initiatives as our starting point is essential. A student project cannot—and should not—claim to invent digital diploma verification or replace Europass and EBSI. Instead, we examine a narrower, practically relevant engineering question that existing deployments do not centre on: *what measurable technical, security, and operational trade-offs emerge when graduating cohorts are anchored via salted Merkle roots with on-chain revocation, compared directly against a sealed-credential baseline?*
+Recognizing these mature initiatives as our starting point is essential. A student project cannot - and should not - claim to invent digital diploma verification or replace Europass and EBSI. Instead, we examine a narrower, practically relevant engineering question that existing deployments do not centre on: *what measurable technical, security, and operational trade-offs emerge when graduating cohorts are anchored via salted Merkle roots with on-chain revocation, compared directly against a sealed-credential baseline?*
 
 == Empirical Evidence of the Business Problem
 
@@ -234,10 +234,10 @@ Following the course evaluation guidelines, we frame our work as an *empirical f
 
 #callout(
   "Central Evaluation Question",
-  [Does cohort-level *batch Merkle anchoring with on-chain revocation* deliver sufficient measurable value—across cohort gas cost, portable artifact size, verification latency, revocation availability, and resilience to issuer key compromise—over a standard *sealed-credential baseline* (with and without a Trusted Timestamp Authority) to justify the governance and operating costs of a shared ledger?],
+  [Does cohort-level *batch Merkle anchoring with on-chain revocation* deliver sufficient measurable value - across cohort gas cost, portable artifact size, verification latency, revocation availability, and resilience to issuer key compromise - over a standard *sealed-credential baseline* (with and without a Trusted Timestamp Authority) to justify the governance and operating costs of a shared ledger?],
 )
 
-Crucially, this framing permits an honest negative or conditional finding: if a sealed-credential architecture augmented with a qualified timestamp satisfies most operational requirements at lower governance complexity, we report that outcome transparently.
+We intentionally left room for a negative result. If regular signed diplomas with a timestamp authority already solve most of the problem with less overhead, we report that directly.
 
 // =============================================================================
 // 2. THEORETICAL & REGULATORY FRAMING
@@ -249,9 +249,9 @@ Software prototypes frequently succeed technically while failing organizationall
 
 == Process Classification and Stakeholder Incentives
 
-In @dumas2018 (p. 1), a business process is a collection of interrelated events, activities, and decision points involving multiple actors and objects that collectively yield an outcome of value to a customer. Cross-border academic credential verification is specifically an *inter-organizational collaborative business process* spanning independent legal entities that lack a shared hierarchical authority or common database.
+In #cite(<dumas2018>, form: "prose") (p. 1), a business process is a collection of interrelated events, activities, and decision points involving multiple actors and objects that collectively yield an outcome of value to a customer. Cross-border academic credential verification is specifically an *inter-organizational collaborative business process* spanning independent legal entities that lack a shared hierarchical authority or common database.
 
-As emphasized by @dumas2018 (p. 24) and @weske2019 (p. 15), identifying *stakeholders* and their perceived value is decisive for adoption. Our system encompasses five distinct stakeholder roles (visualized in @fig-usecase):
+As emphasized by #cite(<dumas2018>, form: "prose") (p. 24) and #cite(<weske2019>, form: "prose") (p. 15), identifying *stakeholders* and their perceived value is decisive for adoption. Our system encompasses five distinct stakeholder roles (visualized in @fig-usecase):
 
 #table(
   columns: (18%, 34%, 48%),
@@ -273,9 +273,9 @@ As emphasized by @dumas2018 (p. 24) and @weske2019 (p. 15), identifying *stakeho
 
 == Degree of Automation and Degree of Structuring
 
-@weske2019 introduces two diagnostic dimensions for IT-supported business processes: *degree of automation* (p. 19)—the extent to which IT executes process steps without human intervention—and *degree of structuring* (p. 20)—how explicitly tasks, actors, and decision rules can be specified in advance.
+#cite(<weske2019>, form: "prose") introduces two diagnostic dimensions for IT-supported business processes: *degree of automation* (p. 19) - the extent to which IT executes process steps without human intervention - and *degree of structuring* (p. 20) - how explicitly tasks, actors, and decision rules can be specified in advance.
 
-Current cross-border credential verification exhibits a striking mismatch: it possesses a *high degree of structuring* (every check evaluates the same deterministic questions: *Is the issuer accredited? Is the document unaltered? Has it been revoked?*) yet operates at a *very low degree of automation*, relying on manual emails, postal letters, and registrar archive lookups. @fig-bpmn contrasts this As-Is bottleneck with our To-Be architecture, where deterministic cryptographic verification is fully automated in the verifier's browser while human judgement is intentionally retained for off-chain presenter identity confirmation.
+Current cross-border credential verification has a clear gap: it has a *high degree of structuring* (every check evaluates the same deterministic questions: *Is the issuer accredited? Is the document unaltered? Has it been revoked?*) yet operates at a *very low degree of automation*, relying on manual emails, postal letters, and registrar archive lookups. @fig-bpmn contrasts this As-Is bottleneck with our To-Be architecture, where deterministic cryptographic verification is fully automated in the verifier's browser while human judgement is intentionally retained for off-chain presenter identity confirmation.
 
 #figure(
   image("diagrams/fig1_bpmn_as_is_to_be.svg", width: 100%),
@@ -284,24 +284,24 @@ Current cross-border credential verification exhibits a striking mismatch: it po
 
 == IT-Induced Business Transformation
 
-@venkatraman1994 classifies IT-enabled business transformation across five progressive levels: (1) *Localized Exploitation*, (2) *Internal Integration*, (3) *Business Process Redesign*, (4) *Business Network Redesign*, and (5) *Business Scope Redefinition*. Issuing downloadable PDFs from a university portal represents mere Level 1 localized exploitation; verifying them externally still requires manual correspondence. Digitally sealed credentials such as Europass EDC advance to Level 2–3 by eliminating paper handling within and across individual workflows.
+#cite(<venkatraman1994>, form: "prose") classifies IT-enabled business transformation across five progressive levels: (1) *Localized Exploitation*, (2) *Internal Integration*, (3) *Business Process Redesign*, (4) *Business Network Redesign*, and (5) *Business Scope Redefinition*. Issuing downloadable PDFs from a university portal represents mere Level 1 localized exploitation; verifying them externally still requires manual correspondence. Digitally sealed credentials such as Europass EDC advance to Level 2–3 by eliminating paper handling within and across individual workflows.
 
-Our shared multi-institutional registry targets the transition from *Level 3 (Business Process Redesign)* to *Level 4 (Business Network Redesign)*: replacing bilateral trust queries between universities and recognition bodies with a shared, auditable inter-organizational verification network governed by national accreditation authorities. However, @venkatraman1994 warns that higher transformation levels yield higher potential benefits *only* when accompanied by corresponding organizational and governance redesign. As our evaluation confirms, smart-contract code alone achieves Level 3 technical capability; realizing Level 4 in practice hinges on institutional onboarding and alignment with European governance structures such as EBSI.
+Our shared multi-institutional registry targets the transition from *Level 3 (Business Process Redesign)* to *Level 4 (Business Network Redesign)*: replacing bilateral trust queries between universities and recognition bodies with a shared, auditable inter-organizational verification network governed by national accreditation authorities. However, #cite(<venkatraman1994>, form: "prose") warns that higher transformation levels yield higher potential benefits *only* when accompanied by corresponding organizational and governance redesign. As our evaluation confirms, smart-contract code alone achieves Level 3 technical capability; realizing Level 4 in practice hinges on institutional onboarding and alignment with European governance structures such as EBSI.
 
 == Limits of Smart Contracts and Automation
 
-Both @lumineau2020 and @mik2017 caution against viewing smart contracts as self-sufficient substitutes for legal and organizational institutions. Smart contracts execute deterministically on on-chain state, which imposes three irreducible boundaries on our system:
+Both #cite(<lumineau2020>, form: "prose") and #cite(<mik2017>, form: "prose") caution against viewing smart contracts as self-sufficient substitutes for legal and organizational institutions. Smart contracts execute deterministically on on-chain state, which imposes three practical limits on our system:
 
-1. *The oracle and veracity limit ("garbage in, garbage out"):* As noted in W3C VC v2.0 @w3cvc2 and analyzed by @mik2017, cryptographic verification proves *who* anchored a credential and *when*, not that the underlying academic claim is true. If an accredited university negligently or corruptly issues a fraudulent diploma, the smart contract cannot detect the falsehood; institutional accountability and accreditation audits remain indispensable.
+1. *The oracle and veracity limit ("garbage in, garbage out"):* As noted in W3C VC v2.0 @w3cvc2 and analyzed by #cite(<mik2017>, form: "prose"), cryptographic verification proves *who* anchored a credential and *when*, not that the underlying academic claim is true. If an accredited university negligently or corruptly issues a fraudulent diploma, the smart contract cannot detect the falsehood; institutional accountability and accreditation audits remain indispensable.
 2. *Presenter identity binding:* Because personal identity codes are deliberately excluded from the credential schema, verifying a JSON/PDF file does not prove that the applicant submitting it is the graduate named inside. Verifiers must still match the presenter against a passport or national eID off-chain (@fig-bpmn).
-3. *Governance, key custody, and legal equivalence:* @lumineau2020 distinguish *blockchain governance* from traditional contractual and relational governance, emphasizing that on-chain code cannot resolve ambiguous off-chain disputes. If a university's signing key is stolen, human authorities must detect the incident, suspend or rotate the key, and decide whether specific batches require retroactive invalidation. Moreover, without a qualified eIDAS electronic seal, an anchored Merkle proof lacks Europass EDC's statutory presumption of authenticity across EU courts.
+3. *Governance, key custody, and legal equivalence:* #cite(<lumineau2020>, form: "prose") distinguish *blockchain governance* from traditional contractual and relational governance, emphasizing that on-chain code cannot resolve ambiguous off-chain disputes. If a university's signing key is stolen, human authorities must detect the incident, suspend or rotate the key, and decide whether specific batches require retroactive invalidation. Moreover, without a qualified eIDAS electronic seal, an anchored Merkle proof lacks Europass EDC's statutory presumption of authenticity across EU courts.
 
 == Regulatory Configurations of IT
 
-@devaujany2018 conceptualize organizational IT through a *regulatory trifecta* of rules, practices, and material IT artifacts, showing how legal norms and technical architectures co-constitute one another. Extending this regulation lens, @eley2023 demonstrate that implementing emerging technologies with weakly pre-embedded organizational rules requires deliberate rule-encoding and iterative governance alignment during deployment. Our prototype directly reflects three EU regulatory regimes encoded into architecture:
+#cite(<devaujany2018>, form: "prose") conceptualize organizational IT through a *regulatory trifecta* of rules, practices, and material IT artifacts, showing how legal norms and technical architectures shape each other. Extending this regulation lens, #cite(<eley2023>, form: "prose") demonstrate that implementing emerging technologies with weakly pre-embedded organizational rules requires deliberate rule-encoding and iterative governance alignment during deployment. Our prototype directly reflects three EU regulatory regimes encoded into architecture:
 
-- *GDPR and EDPB Guidelines 02/2025:* Following the European Data Protection Board's final blockchain guidelines @edpb2026, all personal data (graduate name, award, programme, issue date) stays strictly off-chain. Each credential leaf is protected by a 256-bit random salt to defeat pre-image brute-forcing, and national personal identity codes (`personas kods`) are removed entirely. Crucially, we acknowledge that under EDPB guidance even salted hashes and revocation entries may still constitute *pseudonymous personal data* when linkable to an individual; production deployment therefore still requires defined data-controller roles, retention policies, and a formal Data Protection Impact Assessment (DPIA).
-- *EU Data Act, Article 36:* Regulation (EU) 2023/2854 sets essential requirements for smart contracts executing data-sharing agreements, including access control, *safe termination and interruption*, data archiving, and auditability @eu2023dataact. We materialize these rules through explicit role-based access control, immutable audit events on every governance and revocation action, and a multi-sig controlled *emergency write pause* (`setPaused`) that halts state mutations during an incident while preserving 100% read-only verification availability.
+- *GDPR and EDPB Guidelines 02/2025:* Following the European Data Protection Board's final blockchain guidelines @edpb2026, all personal data (graduate name, award, programme, issue date) stays strictly off-chain. Each credential leaf is protected by a 256-bit random salt to defeat pre-image brute-forcing, and national personal identity codes (`personas kods`) are removed entirely. We also note that under EDPB guidance even salted hashes and revocation entries may still constitute *pseudonymous personal data* when linkable to an individual; production deployment therefore still requires defined data-controller roles, retention policies, and a formal Data Protection Impact Assessment (DPIA).
+- *EU Data Act, Article 36:* Regulation (EU) 2023/2854 sets essential requirements for smart contracts executing data-sharing agreements, including access control, *safe termination and interruption*, data archiving, and auditability @eu2023dataact. We implement these rules through explicit role-based access control, immutable audit events on every governance and revocation action, and a multi-sig controlled *emergency write pause* (`setPaused`) that halts state mutations during an incident while preserving 100% read-only verification availability.
 - *eIDAS 2 / European Digital Identity Framework:* Regulation (EU) 2024/1183 mandates interoperable trusted-issuer lists and EUDI Wallets @eu2024eidas2. Our W3C VC v2.0–aligned JSON schema and hierarchical national-authority registry are designed for *compatibility rather than competition*, allowing future deferral to EBSI's Trusted Issuers Registry and EU wallets.
 
 // =============================================================================
@@ -348,7 +348,7 @@ Unlike prior course projects built on Hyperledger Fabric (which require heavy MS
 
 == Cryptographic Design and Cross-Language Parity
 
-Addressing mid-term peer feedback regarding low-entropy pre-image brute-force attacks (where unsalted Latvian diplomas—even with structured personal identity codes—offer only $10^5$–$10^(10)$ guesses, testable in seconds on a single GPU), our cryptographic pipeline enforces four safeguards (@fig-merkle):
+Addressing mid-term peer feedback regarding low-entropy pre-image brute-force attacks (where unsalted Latvian diplomas - even with structured personal identity codes - offer only $10^5$–$10^(10)$ guesses, testable in seconds on a single GPU), our cryptographic pipeline enforces four safeguards (@fig-merkle):
 
 1. *Canonical W3C VC v2.0 Payload without Personal Identity Codes:* Credentials follow the W3C Verifiable Credentials Data Model v2.0 @w3cvc2 (`@context`, `id`, `type`, `issuer`, `validFrom`, `credentialSubject`) serialized via *RFC 8785 JSON Canonicalization Scheme (JCS)* @rfc8785. Strings are Unicode NFC-normalized once at issuance, floating-point numbers are rejected, and personal identity codes (`personas kods`) and birth dates are forbidden by strict `zod` schemas.
 2. *256-Bit Random Salt & Domain-Separated Leaf Hashing:* Each credential receives a fresh 32-byte CSPRNG salt (`crypto.getRandomValues`). Its leaf hash is computed strictly off-chain as:
@@ -368,9 +368,9 @@ To guarantee that TypeScript (`@noble/hashes`) and Solidity (`sha256` EVM precom
 
 Responding to mid-term questions on issuer governance, we implemented a three-tier on-chain hierarchy in zero-dependency Solidity `0.8.24` (`ConsortiumMultiSig.sol` and `CredentialRegistry.sol`, @fig-seq):
 
-- *Tier 0 — Consortium Multi-Sig (`2-of-3`):* Prevents any single party from unilaterally onboarding or censoring authorities. Manages national accreditation authorities and toggles the Data Act Art. 36 emergency write pause (`setPaused`), which halts writes while keeping `verifyCredential` reads online.
-- *Tier 1 — Country-Scoped National Accreditation Authorities:* Each authority is bound on-chain to an ISO 3166-1 alpha-2 country code (e.g., `"LV"` for AIC, `"LT"` for SKVC). Smart-contract modifiers enforce `authority.countryCode == institution.countryCode` across university registration, key rotation, suspension, fallback revocation, and batch invalidation; cross-border interference reverts with `CountryScopeMismatch`.
-- *Tier 2 — Universities with Stable `institutionId` and Stolen-Key Protection:* Anchored batches reference a permanent `institutionId` rather than a raw wallet address. Rotating a compromised university key ($K_1 -> K_2$) immediately strips $K_1$ of all rights while letting $K_2$ issue new batches *and* revoke credentials in historical batches anchored by $K_1$. Crucially, *suspending* a university blocks both new batch anchoring *and* key-initiated revocations (preventing a thief with stolen $K_1$ from mass-revoking legitimate alumni diplomas), while pre-suspension batches remain `Valid` (returning an informational `institutionCurrentlyActive = false` flag). If a revocation is legally required during suspension, the country's active accreditation authority holds fallback authority (`authorityRevokeCredential`) and emergency `invalidateBatch` power for retroactively detected fraudulent batches.
+- *Tier 0 - Consortium Multi-Sig (`2-of-3`):* Prevents any single party from unilaterally onboarding or censoring authorities. Manages national accreditation authorities and toggles the Data Act Art. 36 emergency write pause (`setPaused`), which halts writes while keeping `verifyCredential` reads online.
+- *Tier 1 - Country-Scoped National Accreditation Authorities:* Each authority is bound on-chain to an ISO 3166-1 alpha-2 country code (e.g., `"LV"` for AIC, `"LT"` for SKVC). Smart-contract modifiers enforce `authority.countryCode == institution.countryCode` across university registration, key rotation, suspension, fallback revocation, and batch invalidation; cross-border interference reverts with `CountryScopeMismatch`.
+- *Tier 2 - Universities with Stable `institutionId` and Stolen-Key Protection:* Anchored batches reference a permanent `institutionId` rather than a raw wallet address. Rotating a compromised university key ($K_1 -> K_2$) immediately strips $K_1$ of all rights while letting $K_2$ issue new batches *and* revoke credentials in historical batches anchored by $K_1$. In addition, *suspending* a university blocks both new batch anchoring *and* key-initiated revocations (preventing a thief with stolen $K_1$ from mass-revoking legitimate alumni diplomas), while pre-suspension batches remain `Valid` (returning an informational `institutionCurrentlyActive = false` flag). If a revocation is legally required during suspension, the country's active accreditation authority holds fallback authority (`authorityRevokeCredential`) and emergency `invalidateBatch` power for retroactively detected fraudulent batches.
 - *Anti-Impersonation Verifier Binding:* Because any legitimate university could theoretically anchor a payload claiming another university's name, our browser verifier enforces Step 5: the credential's `issuer.id` URN (`urn:lu-bc:eip155:<chainId>:<registry>:institution:<id>`) must match the `institutionId` returned on-chain by `verifyCredential`, rejecting cross-issuer impersonation as `IssuerMismatch`.
 
 #figure(
@@ -418,7 +418,7 @@ Automated verification passed *26 / 26* Foundry Solidity tests (including cross-
 Three empirical findings emerge directly from @tbl-scenarios:
 1. *Key compromise (`S07`–`S08`):* Once an issuer signing key is compromised, a plain signature-only baseline cannot distinguish genuine pre-compromise diplomas from attacker-backdated forgeries (since `validFrom` is self-asserted), forcing strict rejection of historical alumni diplomas. Both *batch Merkle anchoring* and *sealed credentials + TSA* preserve pre-compromise diplomas while rejecting post-compromise backdated forgeries.
 2. *Revocation griefing protection (`S09`):* Blocking suspended university keys from calling `revokeCredential` closes the stolen-key mass-revocation attack vector while keeping country-authority fallback intact.
-3. *Availability inversion (`S10` vs. `S11`):* Both baseline variants fail (`StatusServerOffline`) when a university's revocation status-list server goes down, whereas batch anchoring continues verifying via consortium nodes. Conversely, anchoring fails (`NodeUnavailable`) when blockchain RPC endpoints are unreachable—trading per-university server uptime for shared ledger RPC availability.
+3. *Availability inversion (`S10` vs. `S11`):* Both baseline variants fail (`StatusServerOffline`) when a university's revocation status-list server goes down, whereas batch anchoring continues verifying via consortium nodes. Conversely, anchoring fails (`NodeUnavailable`) when blockchain RPC endpoints are unreachable - trading per-university server uptime for shared ledger RPC availability.
 
 == Gas Consumption and Cohort Amortization (G1–G3)
 
@@ -468,7 +468,7 @@ Three empirical findings emerge directly from @tbl-scenarios:
   caption: [Log-scale drop in amortized issuance gas per credential from $N = 1$ (202,273 gas) to $N = 4,096$ (49.39 gas), generated directly from `gas_issuance.csv`.],
 ) <fig-gas-chart>
 
-Governance and revocation operations remain similarly lightweight (@tbl-gas-ops). Single credential revocation costs *57,990 gas*, whereas `revokeCredentialsBatch` amortizes the 21,000 base transaction fee down to *26,323.8 gas per credential* at $k = 50$ (a 54.6% reduction). Read-only `verifyCredential` via `eth_call` incurs *zero transaction fee* (`0 wei`) for verifiers, while local EVM node execution scales linearly by ≈1,533 gas per Merkle level—from *42,043 gas* at depth 0 ($N = 1$) to *57,595 gas* at depth 10 ($N = 1,024$) and *66,806 gas* at depth 16 ($N = 65,536$, `gas_verify_depth.csv`).
+Governance and revocation operations remain similarly lightweight (@tbl-gas-ops). Single credential revocation costs *57,990 gas*, whereas `revokeCredentialsBatch` amortizes the 21,000 base transaction fee down to *26,323.8 gas per credential* at $k = 50$ (a 54.6% reduction). Read-only `verifyCredential` via `eth_call` incurs *zero transaction fee* (`0 wei`) for verifiers, while local EVM node execution scales linearly by ≈1,533 gas per Merkle level - from *42,043 gas* at depth 0 ($N = 1$) to *57,595 gas* at depth 10 ($N = 1,024$) and *66,806 gas* at depth 16 ($N = 65,536$, `gas_verify_depth.csv`).
 
 #figure(
   table(
@@ -500,7 +500,7 @@ Our mid-term presentation (Slide 8) reported theoretical raw-hash estimates only
   caption: [Measured artifact sizes across $N = 1..65,536$ (`results/benchmarks/sizes.csv`), replacing earlier calculated estimates.],
 ) <tbl-sizes>
 
-Latency benchmarks (`tinybench`, ≥200 samples for verifier paths, @tbl-latency) show that off-chain cohort generation is fast even in JavaScript: building a 1,024-diploma salted Merkle tree takes *32.4 ms* median (*145.3 ms* for 4,096 diplomas). Client-side verification recomputes the salted leaf and Merkle root in *0.035 ms* (35 microseconds) at $N = 1,024$, with full end-to-end verification completing in *0.61 ms* median against local Anvil. Because local Anvil omits wide-area network latency, 0.61 ms represents a *lower bound*; similarly, the baseline's 2.51 ms (3.54 ms with TSA) reflects pure in-memory Ed25519 + gzip decoding excluding HTTPS status-list fetches. In both architectures, real-world response times are dominated by a single network round trip (tens to low hundreds of milliseconds)—an improvement of roughly *six orders of magnitude* over multi-week manual verification.
+Latency benchmarks (`tinybench`, ≥200 samples for verifier paths, @tbl-latency) show that off-chain cohort generation is fast even in JavaScript: building a 1,024-diploma salted Merkle tree takes *32.4 ms* median (*145.3 ms* for 4,096 diplomas). Client-side verification recomputes the salted leaf and Merkle root in *0.035 ms* (35 microseconds) at $N = 1,024$, with full end-to-end verification completing in *0.61 ms* median against local Anvil. Because local Anvil omits wide-area network latency, 0.61 ms represents a *lower bound*; similarly, the baseline's 2.51 ms (3.54 ms with TSA) reflects pure in-memory Ed25519 + gzip decoding excluding HTTPS status-list fetches. In both architectures, real-world response times are dominated by a single network round trip (tens to low hundreds of milliseconds) - an improvement of roughly *six orders of magnitude* over multi-week manual verification.
 
 #figure(
   table(
@@ -525,22 +525,42 @@ Because public blockchain gas prices and ETH/EUR exchange rates fluctuate contin
 
 #figure(
   table(
-    columns: (28%, 16%, 14%, 22%, 20%),
+    columns: (28%, 17%, 13%, 25%, 17%),
     inset: 4.5pt,
     stroke: 0.5pt + border,
     fill: (_, r) => if r == 0 { tint-navy } else if calc.odd(r) { white } else { rgb("#fafcfe") },
     align: (left, left, right, right, right),
-    [*Network Model*], [*Operation*], [*Mid Gas Price*], [*Tx Cost Range (EUR)*], [*Mid / Diploma*],
+    [*Network Model*], [*Operation*], [*Mid Gas*], [*Tx Cost Range (EUR)*], [*Mid / Diploma*],
     ..cost-data.filter(r =>
       (r.at(6) == "registerBatch (warm median)" and r.at(7) == "1024") or
       r.at(6) == "revokeCredential (single)"
-    ).map(r => (
-      r.at(0),
-      if r.at(7) == "1024" [Anchor $N=1,024$] else [Single Revoke],
-      [#r.at(4) gwei],
-      [€#r.at(9) – €#r.at(11) (mid €#r.at(10))],
-      [€#r.at(12)],
-    )).flatten(),
+    ).map(r => {
+      let low = float(r.at(9))
+      let mid = float(r.at(10))
+      let high = float(r.at(11))
+      let per = float(r.at(12))
+      let range-str = if low == 0 and high == 0 {
+        [€0 (shared OpEx)]
+      } else if high < 1 {
+        [€#calc.round(low, digits: 4) – €#calc.round(high, digits: 3) (mid €#calc.round(mid, digits: 4))]
+      } else {
+        [€#calc.round(low, digits: 2) – €#calc.round(high, digits: 2) (mid €#calc.round(mid, digits: 2))]
+      }
+      let per-str = if per == 0 {
+        [€0]
+      } else if per < 0.01 {
+        [€#calc.round(per, digits: 5)]
+      } else {
+        [€#calc.round(per, digits: 2)]
+      }
+      (
+        r.at(0),
+        if r.at(7) == "1024" [Anchor 1,024] else [Single Revoke],
+        [#r.at(4) gwei],
+        range-str,
+        per-str,
+      )
+    }).flatten(),
   ),
   caption: [Illustrative EUR sensitivity ranges under stated assumptions (EUR 3,000/ETH; `results/benchmarks/cost_model.csv`). Ranges are illustrative sensitivity anchors, not live market quotes.],
 ) <tbl-cost>
@@ -549,7 +569,7 @@ Even on Ethereum L1 at 10 gwei, anchoring 1,024 diplomas costs ≈EUR 6.07 total
 
 == Critical Evaluation Verdict
 
-Returning honestly to our central evaluation question: *is batch Merkle anchoring worth running a dedicated blockchain?* Our evidence supports a nuanced conclusion:
+Returning to our central evaluation question: *is batch Merkle anchoring worth running a dedicated blockchain?* Our evidence supports a balanced conclusion:
 
 #callout(
   "Empirical Verdict: Complement Rather Than Standalone Replacement",
@@ -570,7 +590,7 @@ Returning honestly to our central evaluation question: *is batch Merkle anchorin
 
 This study designed, implemented, and empirically evaluated a zero-backend academic credential verification system combining salted, domain-separated SHA-256 batch Merkle anchoring with hierarchical country-scoped governance and on-chain revocation. All functional, cryptographic parity, and 11-scenario security requirements were verified via reproducible Docker containers (26 Foundry tests, 16 TypeScript/Anvil integration tests, and 7 benchmark groups).
 
-Several limitations must be stated candidly:
+Several limitations remain:
 1. *Legal status:* Without an eIDAS qualified electronic seal, an anchored Merkle proof offers strong cryptographic evidence but lacks Europass EDC's automatic legal presumption of authenticity across EU Member States.
 2. *GDPR pseudonymous-hash governance:* Although zero raw PII enters the ledger, salted revocation hashes may still qualify as pseudonymous personal data under EDPB Guidelines 02/2025, requiring formal controller agreements and a DPIA prior to production deployment.
 3. *Network and latency realism:* Latency benchmarks ran against local Anvil and in-memory status lists, capturing lower-bound execution times rather than wide-area RPC or HTTPS network variance. Similarly, our local prototype uses synthetic Latvian cohorts rather than live AIC/LU rejection statistics.
@@ -595,7 +615,7 @@ Future work should focus on three concrete steps: (1) replacing our prototype's 
 
 = Repository Structure and Reproducibility Guide
 
-The complete prototype—smart contracts, cross-language golden vectors, shared TypeScript core, W3C `eddsa-jcs-2022` + Bitstring Status List + TSA baseline, React/Vite zero-backend browser application, and Dockerized benchmark suite—is self-contained and runs offline on any device with Docker installed.
+The complete prototype - smart contracts, cross-language golden vectors, shared TypeScript core, W3C `eddsa-jcs-2022` + Bitstring Status List + TSA baseline, React/Vite zero-backend browser application, and Dockerized benchmark suite - is self-contained and runs offline on any device with Docker installed.
 
 - *Source Repository:* `https://github.com/GunarsA/LU-BB-Project`
 - *One-Command Full Demo (`http://localhost:5173`):*
@@ -692,7 +712,7 @@ The browser prototype (`apps/web`, accessible at `http://localhost:5173` after `
 
 #figure(
   box(stroke: 0.7pt + border, radius: 4pt, clip: true, image("screenshots/ui_verifier_verified.png", width: 96%)),
-  caption: [Public Browser Credential Verifier confirming Graduate \#1 (*Līga Bērziņa*) with zero transaction fees, passing all four verification steps while excluding personal identity codes by design (GDPR).],
+  caption: [Public Browser Credential Verifier confirming Graduate (*Aļģis Muižnieks*) with zero transaction fees, passing all four verification steps while excluding personal identity codes by design (GDPR).],
 ) <fig-ui-verified>
 
 #figure(

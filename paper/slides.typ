@@ -1,5 +1,5 @@
 // =============================================================================
-// DatZM029 Blockchain for Business — Final Presentation Slides (16:9)
+// DatZM029 Blockchain for Business - Final Presentation Slides (16:9)
 // Compile from repository root:
 //   typst compile --root . --font-path packages/core/assets/fonts paper/slides.typ paper/build/slides.pdf
 // =============================================================================
@@ -21,7 +21,7 @@
 #let cost-data = csv("../results/benchmarks/cost_model.csv").slice(1)
 
 #set document(
-  title: "Blockchain Verification of Academic Credentials — Final Presentation",
+  title: "Blockchain Verification of Academic Credentials - Final Presentation",
   author: (
     "Gunārs Ābeltiņš",
     "Ričards Bubišs",
@@ -65,10 +65,10 @@
 #let fmt-status(s) = {
   if s == "Reverted(UnauthorizedIssuer)" [Reverted (`Unauthorized`)]
   else if s == "Reverted(ForbiddenBatchAccess)" [Reverted (`ForbiddenBatch`)]
-  else if s == "Reverted(InstitutionSuspended)" [Reverted (`Suspended`)]
+  else if s == "Reverted(InstitutionSuspended)" [Blocked on-chain]
   else if s == "Verified(IssuerSuspendedFlag)" [Verified (suspended flag)]
   else if s == "IsolatedByIssuerEndpoint" [Isolated by endpoint]
-  else if s == "DependsOnServerAccessControl" [Server ACL dependent]
+  else if s == "DependsOnServerAccessControl" [Depends on IT server]
   else if s == "StatusServerOffline" [Status server offline]
   else if s == "NodeUnavailable" [Node unavailable]
   else if s == "InvalidSignature" [Invalid signature]
@@ -216,7 +216,7 @@
 // =============================================================================
 // SLIDE 2: CONTEXT FIRST & EVIDENCED PROBLEM
 // =============================================================================
-#slide("European Context First & Evidenced Problem", tag: "Motivation")[
+#slide("Why This Matters & Existing EU Systems", tag: "Motivation")[
   #grid(
     columns: (1fr, 1fr),
     gutter: 10mm,
@@ -225,12 +225,12 @@
       - *EBSI / EUROPEUM-EDIC:* EU-backed blockchain trust registries + W3C Verifiable Credentials.
       - *eIDAS 2 & EU–Japan Pilot (July 2026):* Cross-border wallet + e-seal verification is already proven.
       #v(4pt)
-      #text(size: 9.5pt, fill: slate)[*Our angle:* Compatibility & empirical evaluation—not a competing system.]
+      #text(size: 9.5pt, fill: slate)[*Our angle:* Compatibility & empirical evaluation, not a competing system.]
     ],
     card(title: "2. Real-World Verification Bottleneck", accent: teal)[
       - *Latvia (AIC):* EUR 54.60 fee; 1–4 month statutory window (*8 months* reported); 27 → 14,000+ cases.
       - *Degree Fraud (HEDD):* ≈5% false claims; >230 bogus providers; only ≈20% of employers verify.
-      - *Narrowed Target Users:* Legally mandated checks—*admissions, AIC, regulated professions & visas*.
+      - *Narrowed Target Users:* Legally mandated checks: *admissions, AIC, regulated professions & visas*.
     ],
   )
   #v(10pt)
@@ -292,7 +292,7 @@
 // =============================================================================
 // SLIDE 5: ARCHITECTURE & LAYER 1-3 STACK
 // =============================================================================
-#slide("Zero-Backend L1–L3 Architecture & Privacy Boundary", tag: "Architecture")[
+#slide("System Architecture (No Central Server)", tag: "Architecture")[
   #block(fill: white, radius: 7pt, stroke: 0.6pt + border, inset: (x: 8pt, y: 6pt), width: 100%, [
     #align(center)[#image("diagrams/fig3_architecture_trust.svg", height: 78mm)]
   ])
@@ -303,7 +303,7 @@
 // =============================================================================
 // SLIDE 6: CRYPTOGRAPHIC MERKLE DESIGN (DEDICATED CLEAN SLIDE)
 // =============================================================================
-#slide("Domain-Separated Salted SHA-256 Merkle Batching", tag: "Cryptography")[
+#slide("How Batch Anchoring Works (Zero PII On-Chain)", tag: "Cryptography")[
   #block(fill: white, radius: 7pt, stroke: 0.6pt + border, inset: (x: 10pt, y: 7pt), width: 100%, [
     #align(center)[#image("diagrams/fig4_merkle_domain_sep.svg", height: 78mm)]
   ])
@@ -367,20 +367,20 @@
     block(fill: white, radius: 7pt, stroke: 0.6pt + border, inset: 7pt, [
       #image("screenshots/ui_verifier_verified.png", width: 100%)
       #v(5pt)
-      #align(center)[#text(size: 8.8pt, fill: slate)[*A.* Browser Verifier — *Verified* (0 gas fee, 4-step trace, GDPR no personal code)]]
+      #align(center)[#text(size: 8.8pt, fill: slate)[*A.* Browser Verifier - *Verified* (0 gas fee, 4-step trace, GDPR no personal code)]]
     ]),
     block(fill: white, radius: 7pt, stroke: 0.6pt + border, inset: 7pt, [
       #image("screenshots/ui_governance_scope.png", width: 100%)
       #v(5pt)
-      #align(center)[#text(size: 8.8pt, fill: slate)[*B.* Governance — `AIC (LV)` blocked from suspending `VU (LT)` (`CountryScopeMismatch`)]]
+      #align(center)[#text(size: 8.8pt, fill: slate)[*B.* Governance - `AIC (LV)` blocked from suspending `VU (LT)` (`CountryScopeMismatch`)]]
     ]),
   )
 ]
 
 // =============================================================================
-// SLIDE 10: BENCHMARK RESULTS I — GAS AMORTIZATION
+// SLIDE 10: BENCHMARK RESULTS I - GAS AMORTIZATION
 // =============================================================================
-#slide("Results I: O(1) Cohort Gas Amortization", tag: "Benchmarks G1–G3")[
+#slide("Gas Costs: 1 Transaction for a Whole Graduating Class", tag: "Benchmarks G1–G3")[
   #grid(
     columns: (1fr, 1fr, 1fr, 1fr),
     gutter: 6mm,
@@ -426,9 +426,9 @@
 ]
 
 // =============================================================================
-// SLIDE 11: BENCHMARK RESULTS II — SIZES & LATENCY
+// SLIDE 11: BENCHMARK RESULTS II - SIZES & LATENCY
 // =============================================================================
-#slide("Results II: Measured Sizes & Latency", tag: "Benchmarks G4–G5")[
+#slide("Measured Sizes & Latency", tag: "Benchmarks G4–G5")[
   #grid(
     columns: (1.25fr, 1fr),
     gutter: 8mm,
@@ -469,9 +469,9 @@
 ]
 
 // =============================================================================
-// SLIDE 12: BENCHMARK RESULTS III — WHERE ARCHITECTURES DIVERGE (G6)
+// SLIDE 12: BENCHMARK RESULTS III - WHERE ARCHITECTURES DIVERGE (G6)
 // =============================================================================
-#slide("Results III: Security & Operational Trade-Offs", tag: "11 / 11 Asserted")[
+#slide("When Does Blockchain Actually Beat Regular Signatures?", tag: "11 / 11 Asserted")[
   #block(fill: tint-green, radius: 6pt, stroke: 0.5pt + rgb("#b7e4cc"), inset: (x: 11pt, y: 6pt), width: 100%, [
     #text(size: 9.4pt, fill: navy)[*Baseline Parity (`S01–S06`):* All three systems identically verify valid diplomas and catch tampering, revocation, unknown issuers, impersonation, and cross-institution revocation.]
   ])
@@ -494,7 +494,7 @@
 // =============================================================================
 // SLIDE 13: COST SENSITIVITY, VERDICT & Q&A
 // =============================================================================
-#slide("Cost Sensitivity, Honest Verdict & Discussion", tag: "Conclusions")[
+#slide("Real-World Costs & Conclusion", tag: "Conclusions")[
   #block(fill: white, radius: 7pt, stroke: 0.6pt + border, inset: (x: 8pt, y: 5pt), width: 100%, [
     #set table(inset: (x: 6pt, y: 4pt))
     #table(
@@ -518,7 +518,7 @@
   #grid(
     columns: (1fr, 1fr),
     gutter: 8mm,
-    card(title: "Honest Verdict", accent: teal)[
+    card(title: "Verdict", accent: teal)[
       - *Gas is negligible* (≈€0.03 / 1,024 diplomas on L2 vs €54.60 AIC fee); *governance* dominates total cost.
       - *Path forward:* Complement *EBSI + eIDAS e-seals* rather than running a standalone parallel chain.
     ],

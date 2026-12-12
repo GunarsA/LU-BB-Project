@@ -514,7 +514,7 @@ export async function runScenarioMatrix(params: {
       assertEqual(suspendedRevokeBlocked, true, "S9 suspended key revoke blocked");
       rows.push({
         scenarioId: "S09",
-        scenario: "Suspended key attempts mass revocation griefing",
+        scenario: "Stolen key tries to cancel old diplomas",
         anchoredResult: "Reverted(InstitutionSuspended)",
         anchoredValid: false,
         baselineResult: "DependsOnServerAccessControl",
