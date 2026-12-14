@@ -250,10 +250,10 @@
 // SLIDE 3: SYSTEM ARCHITECTURE (Gunars)
 // =============================================================================
 #slide("System Architecture (No Central Server)", tag: "Architecture")[
-  #block(fill: white, radius: 7pt, stroke: 0.6pt + border, inset: (x: 8pt, y: 6pt), width: 100%, [
-    #align(center)[#image("diagrams/fig3_architecture_trust.svg", height: 78mm)]
+  #block(fill: white, radius: 7pt, stroke: 0.6pt + border, inset: (x: 6pt, y: 5pt), width: 100%, [
+    #align(center)[#image("diagrams/fig3_architecture_slide.svg", height: 80mm)]
   ])
-  #v(6pt)
+  #v(5pt)
   #takeaway[Zero backend server · Zero graduate PII on-chain · 3-tier country-scoped governance · Single `docker compose up`.]
 ]
 
@@ -261,10 +261,10 @@
 // SLIDE 4: CRYPTOGRAPHIC MERKLE DESIGN (Gunars)
 // =============================================================================
 #slide("How Batch Anchoring Works (Zero PII On-Chain)", tag: "Cryptography")[
-  #block(fill: white, radius: 7pt, stroke: 0.6pt + border, inset: (x: 10pt, y: 7pt), width: 100%, [
-    #align(center)[#image("diagrams/fig4_merkle_domain_sep.svg", height: 78mm)]
+  #block(fill: white, radius: 7pt, stroke: 0.6pt + border, inset: (x: 6pt, y: 5pt), width: 100%, [
+    #align(center)[#image("diagrams/fig4_merkle_slide.svg", height: 80mm)]
   ])
-  #v(6pt)
+  #v(5pt)
   #takeaway[Byte-for-byte Solidity–TypeScript parity verified across UTF-8 Latvian names & odd batch sizes via `MerkleParity.t.sol`.]
 ]
 

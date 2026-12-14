@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" width="1100" height="470">
+  <defs>
+    <style>
+      .zone { font: 700 14px "Noto Sans", "Segoe UI", Arial, sans-serif; letter-spacing: 0.4px; }
+      .title { font: 700 18px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #102a43; }
+      .sub { font: 600 13.5px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #0f737a; }
+      .body { font: 400 13.5px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #334e68; }
+      .edge { font: 700 13.5px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #0f737a; }
+      .edge-n { font: 700 13.5px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #143056; }
+      .foot { font: 600 13px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+    </style>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1.2 L9,5 L0,8.8 z" fill="#143056"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1.2 L9,5 L0,8.8 z" fill="#0f737a"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1.2 L9,5 L0,8.8 z" fill="#146c43"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="470" fill="#ffffff"/>
+
+  <!-- ==================== TOP: OFF-CHAIN PRIVACY ZONE ==================== -->
+  <rect x="16" y="12" width="1068" height="186" rx="12" fill="#f3fbf7" stroke="#146c43" stroke-width="2" stroke-dasharray="8,5"/>
+  <rect x="34" y="2" width="548" height="24" rx="12" fill="#146c43"/>
+  <text x="308" y="18.5" class="zone" fill="#ffffff" text-anchor="middle">OFF-CHAIN PRIVACY ZONE · NO BACKEND SERVER · ALL PII STAYS LOCAL</text>
+
+  <!-- Box 1: University Issuer -->
+  <rect x="38" y="42" width="308" height="136" rx="10" fill="#ffffff" stroke="#143056" stroke-width="2"/>
+  <rect x="38" y="42" width="308" height="7" rx="3" fill="#143056"/>
+  <text x="192" y="74" class="title" text-anchor="middle">1. University Issuer</text>
+  <text x="192" y="96" class="sub" text-anchor="middle" fill="#143056">Local Browser / CLI</text>
+  <text x="60" y="124" class="body">• Builds cohort + 256-bit salts</text>
+  <text x="60" y="146" class="body">• Exports Noto Sans diploma PDF</text>
+  <text x="60" y="168" class="body">• Anchors 1 Merkle root per class</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="348" y1="110" x2="392" y2="110" stroke="#146c43" stroke-width="2.6" marker-end="url(#arr-green)"/>
+
+  <!-- Box 2: Graduate Diploma File -->
+  <rect x="396" y="42" width="308" height="136" rx="10" fill="#ffffff" stroke="#146c43" stroke-width="2"/>
+  <rect x="396" y="42" width="308" height="7" rx="3" fill="#146c43"/>
+  <text x="550" y="74" class="title" text-anchor="middle">2. Graduate Diploma File</text>
+  <text x="550" y="96" class="sub" text-anchor="middle" fill="#146c43">Self-Contained PDF + JSON</text>
+  <text x="418" y="124" class="body">• Human-readable Latvian PDF</text>
+  <text x="418" y="146" class="body">• Embedded JSON + Merkle proof</text>
+  <text x="418" y="168" class="body">• No personal code (GDPR)</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="706" y1="110" x2="750" y2="110" stroke="#146c43" stroke-width="2.6" marker-end="url(#arr-green)"/>
+
+  <!-- Box 3: Public Browser Verifier -->
+  <rect x="754" y="42" width="308" height="136" rx="10" fill="#ffffff" stroke="#0f737a" stroke-width="2"/>
+  <rect x="754" y="42" width="308" height="7" rx="3" fill="#0f737a"/>
+  <text x="908" y="74" class="title" text-anchor="middle">3. Employer / AIC Verifier</text>
+  <text x="908" y="96" class="sub" text-anchor="middle">100% Client-Side Browser</text>
+  <text x="776" y="124" class="body">• Extracts &amp; hashes JSON locally</text>
+  <text x="776" y="146" class="body">• Checks root + revocation on-chain</text>
+  <text x="776" y="168" class="body">• No wallet · No account · €0 fee</text>
+
+  <!-- ==================== MIDDLE: BOUNDARY ARROWS ==================== -->
+  <!-- Write arrow: University -> Chain -->
+  <line x1="192" y1="198" x2="192" y2="254" stroke="#143056" stroke-width="2.8" marker-end="url(#arr-navy)"/>
+  <text x="206" y="224" class="edge-n">Signed Writes (1 tx / cohort)</text>
+  <text x="206" y="243" class="body">Only 32-byte Merkle root &amp; salted revocations</text>
+
+  <!-- Read arrow: Verifier <-> Chain -->
+  <line x1="900" y1="200" x2="900" y2="252" stroke="#0f737a" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+  <line x1="916" y1="254" x2="916" y2="202" stroke="#0f737a" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+  <text x="886" y="224" class="edge" text-anchor="end">Free Read-Only eth_call (€0 gas)</text>
+  <text x="886" y="243" class="body" text-anchor="end">Verifies root, issuer binding &amp; revocation</text>
+
+  <!-- ==================== BOTTOM: ON-CHAIN SMART CONTRACTS ==================== -->
+  <rect x="16" y="258" width="1068" height="200" rx="12" fill="#f1f7fb" stroke="#143056" stroke-width="2"/>
+  <rect x="16" y="258" width="1068" height="34" rx="10" fill="#143056"/>
+  <rect x="16" y="282" width="1068" height="10" fill="#143056"/>
+  <text x="34" y="280" class="zone" fill="#ffffff">ON-CHAIN SMART CONTRACTS · 3-TIER GOVERNANCE &amp; MERKLE REGISTRY (SOLIDITY 0.8.24 · ZERO EXTERNAL DEPS)</text>
+
+  <!-- Tier 0 -->
+  <rect x="38" y="308" width="304" height="102" rx="10" fill="#ffffff" stroke="#143056" stroke-width="1.8"/>
+  <text x="190" y="336" class="title" text-anchor="middle">Tier 0 · Consortium Multi-Sig</text>
+  <text x="190" y="357" class="sub" text-anchor="middle" fill="#143056">2-of-3 Quorum Admin</text>
+  <text x="58" y="381" class="body">• Registers national bodies</text>
+  <text x="58" y="401" class="body">• Data Act Art. 36 write pause</text>
+
+  <!-- Arrow Tier 0 -> Tier 1 -->
+  <line x1="344" y1="359" x2="388" y2="359" stroke="#143056" stroke-width="2.4" marker-end="url(#arr-navy)"/>
+
+  <!-- Tier 1 -->
+  <rect x="392" y="308" width="316" height="102" rx="10" fill="#ffffff" stroke="#0f737a" stroke-width="1.8"/>
+  <text x="550" y="336" class="title" text-anchor="middle">Tier 1 · Country Authorities</text>
+  <text x="550" y="357" class="sub" text-anchor="middle">AIC (LV) · SKVC (LT)</text>
+  <text x="412" y="381" class="body">• Strictly scoped to own country</text>
+  <text x="412" y="401" class="body">• Onboards, rotates &amp; suspends unis</text>
+
+  <!-- Arrow Tier 1 -> Tier 2 -->
+  <line x1="710" y1="359" x2="754" y2="359" stroke="#0f737a" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+
+  <!-- Tier 2 -->
+  <rect x="758" y="308" width="304" height="102" rx="10" fill="#ffffff" stroke="#0f737a" stroke-width="2"/>
+  <text x="910" y="336" class="title" text-anchor="middle">Tier 2 · Credential Registry</text>
+  <text x="910" y="357" class="sub" text-anchor="middle">Batch Roots &amp; Revocations</text>
+  <text x="778" y="381" class="body">• Stores 32-byte roots (O(1) gas)</text>
+  <text x="778" y="401" class="body">• Blocks suspended-key revokes</text>
+
+  <!-- EVM Execution Strip -->
+  <rect x="38" y="422" width="1024" height="26" rx="6" fill="#334e68"/>
+  <text x="550" y="440" class="foot" text-anchor="middle">EVM Execution:  Local Anvil (Docker Prototype)   ·   Consortium EVM (EBSI / Besu)   ·   L2 Rollup (Base / Arbitrum)</text>
+</svg>

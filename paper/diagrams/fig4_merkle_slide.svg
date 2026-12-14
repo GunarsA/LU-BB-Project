@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" width="1100" height="470">
+  <defs>
+    <style>
+      .zone { font: 700 13.5px "Noto Sans", "Segoe UI", Arial, sans-serif; letter-spacing: 0.4px; }
+      .title { font: 700 16.5px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #102a43; }
+      .sub { font: 600 13px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #0f737a; }
+      .mono { font: 600 12.5px "Consolas", "DejaVu Sans Mono", monospace; fill: #143056; }
+      .body { font: 400 13px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #334e68; }
+      .priv { font: 600 12.5px "Noto Sans", "Segoe UI", Arial, sans-serif; fill: #146c43; }
+    </style>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1.2 L9,5 L0,8.8 z" fill="#0f737a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1.2 L9,5 L0,8.8 z" fill="#9a5b00"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1.2 L9,5 L0,8.8 z" fill="#486581"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="470" fill="#ffffff"/>
+
+  <!-- ==================== LEFT: MERKLE TREE ==================== -->
+  <rect x="16" y="14" width="654" height="442" rx="12" fill="#f7fafd" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="16" y="14" width="654" height="34" rx="10" fill="#143056"/>
+  <rect x="16" y="38" width="654" height="10" fill="#143056"/>
+  <text x="34" y="36" class="zone" fill="#ffffff">A. OFF-CHAIN SALTED MERKLE TREE (N = 3 EXAMPLE)</text>
+
+  <!-- Root Node -->
+  <rect x="168" y="62" width="350" height="74" rx="10" fill="#eaf6f7" stroke="#0f737a" stroke-width="2.4"/>
+  <text x="343" y="86" class="title" text-anchor="middle" fill="#0f737a">Merkle Root R (Anchored On-Chain)</text>
+  <text x="343" y="107" class="mono" text-anchor="middle">sha256(0x01 || sort(H_01, H_2))</text>
+  <text x="343" y="126" class="sub" text-anchor="middle">1 tx / cohort · 32 bytes stored · 0 PII</text>
+
+  <!-- Middle Level -->
+  <!-- H_01 -->
+  <rect x="82" y="176" width="240" height="66" rx="10" fill="#eef3f9" stroke="#143056" stroke-width="2"/>
+  <text x="202" y="203" class="title" text-anchor="middle">Internal Node H_01</text>
+  <text x="202" y="226" class="mono" text-anchor="middle">0x01 || sort(H_0, H_1)</text>
+
+  <!-- H_2 Promoted -->
+  <rect x="392" y="176" width="252" height="66" rx="10" fill="#fff8ea" stroke="#b7791f" stroke-width="2"/>
+  <text x="518" y="203" class="title" text-anchor="middle" fill="#8a5300">H_2 (Promoted Unchanged)</text>
+  <text x="518" y="226" class="body" text-anchor="middle" fill="#8a5300">Odd leaf · never duplicated</text>
+
+  <!-- Arrows Middle -> Root -->
+  <line x1="202" y1="176" x2="294" y2="138" stroke="#0f737a" stroke-width="2.5" marker-end="url(#arr-teal)"/>
+  <line x1="518" y1="176" x2="394" y2="138" stroke="#9a5b00" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+
+  <!-- Bottom Leaves -->
+  <!-- Leaf H_0 -->
+  <rect x="36" y="288" width="194" height="74" rx="10" fill="#ecf8f2" stroke="#146c43" stroke-width="2.2"/>
+  <text x="133" y="313" class="title" text-anchor="middle" fill="#146c43">Leaf H_0 (Target)</text>
+  <text x="133" y="334" class="mono" text-anchor="middle">0x00 || salt_0 || JSON</text>
+  <text x="133" y="353" class="body" text-anchor="middle">Graduate A</text>
+
+  <!-- Leaf H_1 -->
+  <rect x="246" y="288" width="194" height="74" rx="10" fill="#fff8ea" stroke="#b7791f" stroke-width="2"/>
+  <text x="343" y="313" class="title" text-anchor="middle" fill="#8a5300">Leaf H_1 (Sibling)</text>
+  <text x="343" y="334" class="mono" text-anchor="middle">0x00 || salt_1 || JSON</text>
+  <text x="343" y="353" class="body" text-anchor="middle" fill="#8a5300">Proof Step 1</text>
+
+  <!-- Leaf H_2 -->
+  <rect x="456" y="288" width="194" height="74" rx="10" fill="#ffffff" stroke="#627d98" stroke-width="1.8"/>
+  <text x="553" y="313" class="title" text-anchor="middle">Leaf H_2 (Odd)</text>
+  <text x="553" y="334" class="mono" text-anchor="middle">0x00 || salt_2 || JSON</text>
+  <text x="553" y="353" class="body" text-anchor="middle">Proof Step 2</text>
+
+  <!-- Arrows Leaves -> Middle -->
+  <line x1="133" y1="288" x2="180" y2="244" stroke="#0f737a" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+  <line x1="343" y1="288" x2="226" y2="244" stroke="#9a5b00" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <line x1="553" y1="288" x2="532" y2="244" stroke="#486581" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr-slate)"/>
+
+  <!-- Privacy Guard Strip -->
+  <rect x="36" y="380" width="614" height="58" rx="8" fill="#f3fbf7" stroke="#146c43" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="343" y="403" class="priv" text-anchor="middle">256-bit random salt per diploma blocks hash brute-forcing (no personal code)</text>
+  <text x="343" y="424" class="body" text-anchor="middle">0x00 / 0x01 prefixes block forgery · Odd-node promotion avoids CVE-2012-2459</text>
+
+  <!-- ==================== RIGHT: PROOF, VERIFY & REVOKE ==================== -->
+  <rect x="688" y="14" width="396" height="442" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="688" y="14" width="396" height="34" rx="10" fill="#0f737a"/>
+  <rect x="688" y="38" width="396" height="10" fill="#0f737a"/>
+  <text x="706" y="36" class="zone" fill="#ffffff">B. PROOF, VERIFICATION &amp; REVOCATION</text>
+
+  <!-- Card 1: Proof Package -->
+  <rect x="706" y="64" width="360" height="114" rx="10" fill="#f8fafc" stroke="#143056" stroke-width="1.8"/>
+  <text x="724" y="89" class="title">1. Graduate's Proof (Off-Chain)</text>
+  <text x="724" y="113" class="mono">salt: 32 random bytes · proof: [H_1, H_2]</text>
+  <text x="724" y="137" class="body">• Only 320 B for 1,024 graduates (O(log N))</text>
+  <text x="724" y="159" class="body">• Other students' data is never revealed</text>
+
+  <!-- Card 2: Browser Verification -->
+  <rect x="706" y="194" width="360" height="130" rx="10" fill="#ecf8f2" stroke="#146c43" stroke-width="1.8"/>
+  <text x="724" y="219" class="title" fill="#146c43">2. Browser Check (Free eth_call)</text>
+  <text x="724" y="244" class="body">1. Hash H_0 + siblings locally to get R'</text>
+  <text x="724" y="267" class="body">2. Match R' == on-chain Root R</text>
+  <text x="724" y="290" class="body">3. Check issuer ID binding &amp; not revoked</text>
+  <text x="724" y="312" class="priv">Zero gas fee · Byte-exact Solidity–TS parity</text>
+
+  <!-- Card 3: Salted Revocation -->
+  <rect x="706" y="340" width="360" height="100" rx="10" fill="#fff5f5" stroke="#c53030" stroke-width="1.8"/>
+  <text x="724" y="365" class="title" fill="#9b2c2c">3. Salted Revocation On-Chain</text>
+  <text x="724" y="388" class="mono" fill="#9b2c2c">revokedAt[batchId][H_0] = timestamp</text>
+  <text x="724" y="411" class="body">• Stores only salted hash (zero PII)</text>
+  <text x="724" y="430" class="body">• Blocked if issuer key is suspended</text>
+</svg>
